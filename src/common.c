@@ -59,6 +59,18 @@ guint           throttle_time = 0;
 static GMutex throttle_lock;
 static gdouble throttle_filtered = -1.0;
 guint           throttle_max_usleep_limit = 60000000;
+static guint64  throttle_increases;
+static guint64  throttle_decreases;
+static guint64  throttle_sample_failures;
+
+guint get_throttle_time(void)
+{
+  guint value;
+  g_mutex_lock(&throttle_lock);
+  value = throttle_time;
+  g_mutex_unlock(&throttle_lock);
+  return value;
+}
 
 gchar *set_names_in_conn_for_sct = NULL, *set_names_in_file_for_sct = NULL, *set_names_in_file_by_default = NULL;
 
@@ -2165,19 +2177,24 @@ void *monitor_throttling_thread(void *queue)
           throttle_time = 10000;
         else
           throttle_time += throttle_time;
-        if (throttle_max_usleep_limit < throttle_time / 1000000)
-          throttle_time = throttle_max_usleep_limit * 1000000;
+        if (throttle_time > throttle_max_usleep_limit)
+          throttle_time = throttle_max_usleep_limit;
+        throttle_increases++;
         trace("Increasing throttle_time to: %d", throttle_time);
       }
       else if (current_value < low_watermark && throttle_time > 0)
       {
         throttle_time = throttle_time / 2;
+        throttle_decreases++;
         trace("Decreasing throttle_time to: %d", throttle_time);
       }
       g_mutex_unlock(&throttle_lock);
     }
     else
     {
+      g_mutex_lock(&throttle_lock);
+      throttle_sample_failures++;
+      g_mutex_unlock(&throttle_lock);
       trace("Invalid query: %s", query);
     }
     m_store_result_row_free(mr);

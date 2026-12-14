@@ -64,6 +64,9 @@ struct db_table
   guint64 dag_critical_path;
   gboolean dag_failed;
   gboolean dag_blocked;
+  guint dag_edges[4];
+  guint dag_indegree[4];
+  guint dag_completed;
 };
 
 struct db_table *get_table(gchar *database_name_in_filename, gchar *table_filename);

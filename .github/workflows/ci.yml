@@ -1,0 +1,20 @@
+name: build-and-test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libglib2.0-dev libmysqlclient-dev libpcre2-dev libssl-dev zlib1g-dev
+      - name: Configure
+        run: cmake -S . -B build -DWITH_BINLOG=ON
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

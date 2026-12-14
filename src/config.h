@@ -1,7 +1,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define VERSION "1.1.0-1"
+#define VERSION "-"
 /* #undef WITH_BINLOG */
 #define WITH_SSL
 #define DEFAULTS_FILE "/etc/mydumper.cnf"

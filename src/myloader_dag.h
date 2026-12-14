@@ -3,6 +3,7 @@
 #include <glib.h>
 struct db_table;
 void myloader_dag_init(struct db_table *dbt);
+gboolean myloader_dag_add_edge(struct db_table *dbt, guint from, guint to);
 void myloader_dag_refresh(struct db_table *dbt);
 gboolean myloader_dag_ready(struct db_table *dbt);
 guint64 myloader_dag_priority(struct db_table *dbt);

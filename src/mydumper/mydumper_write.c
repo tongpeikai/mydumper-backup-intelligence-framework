@@ -1416,7 +1416,7 @@ void write_table_job_into_file(struct table_job *tj)
   char  *query = NULL;
 
   //  if (throttle_time)
-  g_usleep(throttle_time);
+  g_usleep(get_throttle_time());
 
   tj->num_rows_of_last_run = 0;
 

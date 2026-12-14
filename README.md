@@ -277,3 +277,17 @@ instance using 300100 real rows. All 2/4/8 thread restores matched row counts,
 
 Evidence, binary SHA-256 values, trace JSON, DAG runtime logs, fault-blocking
 logs, and manifest tests are in `local-release/results/final-build-kyle/`.
+
+## v1.1.0 engineering release
+
+This release keeps the six reliability contributions in the actual MyDumper/MyLoader paths: indexed and bounded performance tracing, feedback-safe throttling, cost/aging chunk scheduling, explicit restore DAG scheduling, authenticated-by-integrity manifest preflight, and failure-aware task state. The root is a normal CMake source tree; upstream CTest cases remain separate from `framework_specialized`, which is the added contribution test.
+
+Build and test:
+
+```bash
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+The project does not claim exactly-once recovery or source authenticity from a SHA-256 manifest alone. Database credentials and integration-instance settings are supplied externally.

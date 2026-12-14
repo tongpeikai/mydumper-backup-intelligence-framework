@@ -44,22 +44,3 @@ backup files -> MANIFEST.sha256 -> preflight -> schema -> data -> index/post
 The current local acceptance run records existing MySQL integration artifacts;
 the database credentials and service topology are intentionally not copied
 into this repository. No remote release or GitHub push was performed.
-
-## Final build-kyle acceptance
-
-An isolated MySQL 8.0.46 instance was started with its own datadir, socket and
-port 13306. The final binaries loaded 300100 rows at 2, 4 and 8 threads.
-Counts, `CHECKSUM TABLE`, and index counts matched in every target database:
-
-```text
-threads  dump       load       rows       checksum       indexes
-2        0:00.11    0:00.89    300100     555771402      2
-4        0:00.11    0:00.75    300100     555771402      2
-8        0:00.14    0:00.73    300100     555771402      2
-```
-
-The final binary hashes are recorded in `results/final-build-kyle/binaries.sha256`.
-The improved build also emitted dump and restore trace JSON, logged DAG ready /
-dispatch decisions, increased throttle time under injected `Threads_running`
-load, and blocked an injected unknown-commit task before creating its target
-table. The reproducible evidence is under `results/final-build-kyle/`.

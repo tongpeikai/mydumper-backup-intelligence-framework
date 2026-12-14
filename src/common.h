@@ -251,6 +251,7 @@ gboolean      create_dir(gchar *directory);
 gchar        *build_tmp_dir_name();
 GThread      *m_thread_new(const gchar *title, GThreadFunc func, gpointer data, const gchar *error_text);
 void         *monitor_throttling_thread(void *queue);
+guint         get_throttle_time(void);
 gchar        *set_names_statement_template(gchar *_set_names);
 void          execute_set_names(MYSQL *conn, gchar *_set_names);
 gchar        *common_build_schema_table_filename(gchar *_directory, char *database, char *table, const char *suffix);

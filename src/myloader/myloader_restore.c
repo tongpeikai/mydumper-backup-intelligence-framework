@@ -839,7 +839,7 @@ static int restore_insert(struct connection_data *cd, struct thread_data *td, GS
     {
       // --max-transaction-size is checked for every statement in restore_data_in_gstring_by_statement.
       tr += restore_data_in_gstring_by_statement(cd, new_insert, FALSE, query_counter, offset_line, current_offset_line);
-      g_usleep(throttle_time);
+      g_usleep(get_throttle_time());
       table_lock(dbt);
       dbt->rows_inserted += current_rows;
       table_unlock(dbt);
