@@ -48,7 +48,12 @@ GThread        *chunk_builder = NULL;
  * existing chunk mutexes and snapshot semantics remain untouched. */
 static void order_tables_by_cost(struct MList *dbt_list)
 {
-  cost_scheduler *ready = cost_scheduler_new();
+  static cost_scheduler *scheduler;
+  static GMutex scheduler_mutex;
+  g_mutex_lock(&scheduler_mutex);
+  if (!scheduler)
+    scheduler = cost_scheduler_new();
+  cost_scheduler *ready = scheduler;
   GList *ordered = NULL;
   GList *it;
   g_mutex_lock(dbt_list->mutex);
@@ -75,7 +80,7 @@ static void order_tables_by_cost(struct MList *dbt_list)
   g_list_free(dbt_list->list);
   dbt_list->list = ordered;
   g_mutex_unlock(dbt_list->mutex);
-  cost_scheduler_free(ready);
+  g_mutex_unlock(&scheduler_mutex);
 }
 
 GString *get_where_from_csi(struct chunk_step_item *csi)
