@@ -139,7 +139,15 @@ gboolean process_loader(struct thread_data *td)
       }
       else
       {
-        task_state_transition(dj->restore_job->filename, TASK_FAILED, TASK_RETRYABLE);
+        /* A non-zero restore result does not prove that no COMMIT reached
+         * the server.  Persist the conservative outcome and block replay. */
+        if (!task_state_transition(dj->restore_job->filename,
+                                   TASK_UNKNOWN_COMMIT,
+                                   TASK_COMMIT_UNCERTAIN))
+        {
+          m_critical("Restore failed and UNKNOWN_COMMIT could not be persisted: %s",
+                     dj->restore_job->filename);
+        }
         table_lock(dbt);
         myloader_dag_fail(dbt);
         table_unlock(dbt);

@@ -48,7 +48,7 @@ GThread        *chunk_builder = NULL;
  * existing chunk mutexes and snapshot semantics remain untouched. */
 static void order_tables_by_cost(struct MList *dbt_list)
 {
-  GQueue *ready = cost_scheduler_new();
+  cost_scheduler *ready = cost_scheduler_new();
   GList *ordered = NULL;
   GList *it;
   g_mutex_lock(dbt_list->mutex);
@@ -63,7 +63,7 @@ static void order_tables_by_cost(struct MList *dbt_list)
       cost = 0;
     cost_scheduler_push(ready, dbt, cost);
   }
-  while (!g_queue_is_empty(ready))
+  while (cost_scheduler_has_jobs(ready))
   {
     cost_job *job = cost_scheduler_pop(ready, 1000000000ULL);
     if (job)

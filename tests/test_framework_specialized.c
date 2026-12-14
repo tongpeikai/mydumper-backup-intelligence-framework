@@ -31,11 +31,20 @@ int main(void) {
        "escaped and unfinished events");
   g_free(trace_json);
 
-  GQueue *q = cost_scheduler_new();
+  cost_scheduler *q = cost_scheduler_new();
   cost_scheduler_push(q, GINT_TO_POINTER(1), 100);
   cost_scheduler_push(q, GINT_TO_POINTER(2), 10);
   cost_job *job = cost_scheduler_pop(q, 0);
   must(job && job->payload == GINT_TO_POINTER(2), "cost priority");
+  g_free(job);
+  cost_scheduler_feedback(q, GINT_TO_POINTER(1), 2);
+  cost_scheduler_push(q, GINT_TO_POINTER(1), 100);
+  cost_scheduler_push(q, GINT_TO_POINTER(2), 10);
+  job = cost_scheduler_pop(q, 0);
+  must(job && job->payload == GINT_TO_POINTER(1), "online cost feedback");
+  g_free(job);
+  job = cost_scheduler_pop(q, 0);
+  must(job && job->payload == GINT_TO_POINTER(2), "unique heap pop");
   g_free(job);
   cost_scheduler_free(q);
 
