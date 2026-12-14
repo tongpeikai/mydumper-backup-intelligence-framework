@@ -106,8 +106,15 @@ gboolean task_state_is_safe_to_retry(const gchar *task_id)
   gboolean safe = FALSE;
   g_mutex_lock(&state_lock);
   int *value = states ? g_hash_table_lookup(states, task_id) : NULL;
-  if (!state_corrupt && value)
+  if (!state_corrupt)
   {
+    /* A task absent from the journal is a new task and may run once. */
+    if (!value)
+    {
+      safe = TRUE;
+      g_mutex_unlock(&state_lock);
+      return safe;
+    }
     task_state state = (task_state) (*value >> 8);
     task_error_class error_class = (task_error_class) (*value & 0xff);
     safe = state == TASK_PENDING ||

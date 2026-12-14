@@ -106,8 +106,10 @@ guint64 trace_begin(trace_stage stage, guint64 task_id, guint worker_id,
   event->start = trace_clock_ns();
   event->completed = FALSE;
   g_strlcpy(event->object, object ? object : "", sizeof(event->object));
+  /* Store index + 1: GHashTable uses NULL to mean "not found", so index 0
+   * must remain distinguishable from a missing token. */
   g_hash_table_insert(trace_index, GUINT_TO_POINTER((gsize) token),
-                      GUINT_TO_POINTER((gsize) trace_count));
+                      GUINT_TO_POINTER((gsize) trace_count + 1));
   trace_count++;
   trace_unfinished++;
   g_mutex_unlock(&trace_lock);
@@ -122,7 +124,13 @@ void trace_end(guint64 token)
                                        GUINT_TO_POINTER((gsize) token));
   if (value)
   {
-    trace_event *event = &trace_events[GPOINTER_TO_SIZE(value)];
+    gsize index = GPOINTER_TO_SIZE(value) - 1;
+    if (index >= trace_count)
+    {
+      g_mutex_unlock(&trace_lock);
+      return;
+    }
+    trace_event *event = &trace_events[index];
     if (!event->completed)
     {
       event->duration = trace_clock_ns() - event->start;

@@ -140,6 +140,8 @@ add_executable(test_framework_specialized
 target_include_directories(test_framework_specialized PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(test_framework_specialized ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES} ${OPENSSL_LINK_LIBRARIES})
 add_test(NAME framework_specialized COMMAND test_framework_specialized)
+set_tests_properties(framework_specialized PROPERTIES
+  LABELS "trace;throttle;scheduler;restore_dag;manifest;task_state")
 
 add_executable(test_global_variables_rollback test/unit/test_global_variables_rollback.c src/common.c)
 target_compile_options(test_global_variables_rollback PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)

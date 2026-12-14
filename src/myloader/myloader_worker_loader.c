@@ -110,11 +110,40 @@ gboolean process_loader(struct thread_data *td)
         g_free(dj);
         return FALSE;
       }
-      task_state_transition(dj->restore_job->filename, TASK_RUNNING, TASK_RETRYABLE);
+      if (!task_state_transition(dj->restore_job->filename, TASK_RUNNING, TASK_RETRYABLE))
+      {
+        table_lock(dbt);
+        myloader_dag_fail(dbt);
+        table_unlock(dbt);
+        m_critical("Restore journal could not persist RUNNING state: %s", dj->restore_job->filename);
+        trace_end(trace_token);
+        g_free(dj);
+        return FALSE;
+      }
       /* process_restore_job uses its return value for retry control in the
        * schema/control workers and returns zero on a completed data job. */
-      process_restore_job(td, dj->restore_job);
-      task_state_transition(dj->restore_job->filename, TASK_SUCCEEDED, TASK_RETRYABLE);
+      int restore_result = process_restore_job(td, dj->restore_job);
+      if (restore_result == 0)
+      {
+        if (!task_state_transition(dj->restore_job->filename, TASK_SUCCEEDED, TASK_RETRYABLE))
+        {
+          table_lock(dbt);
+          myloader_dag_fail(dbt);
+          table_unlock(dbt);
+          m_critical("Restore succeeded but journal commit failed; blocking retry: %s",
+                     dj->restore_job->filename);
+          trace_end(trace_token);
+          g_free(dj);
+          return FALSE;
+        }
+      }
+      else
+      {
+        task_state_transition(dj->restore_job->filename, TASK_FAILED, TASK_RETRYABLE);
+        table_lock(dbt);
+        myloader_dag_fail(dbt);
+        table_unlock(dbt);
+      }
       trace_end(trace_token);
       table_lock(dbt);
       dbt->current_threads--;

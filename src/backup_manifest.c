@@ -50,9 +50,10 @@ static gboolean sync_directory(const gchar *directory)
 
 gboolean backup_manifest_write(const gchar *directory)
 {
-  gchar *temporary = g_build_filename(directory, ".manifest.tmp", NULL);
+  gchar *temporary = g_build_filename(directory, ".manifest.tmp-XXXXXX", NULL);
   gchar *manifest = g_build_filename(directory, "MANIFEST.sha256", NULL);
-  FILE *file = fopen(temporary, "w");
+  int temporary_fd = g_mkstemp(temporary);
+  FILE *file = temporary_fd >= 0 ? fdopen(temporary_fd, "w") : NULL;
   if (!file) goto fail;
   if (fprintf(file, "version=2\n") < 0) goto fail_file;
 
@@ -62,7 +63,7 @@ gboolean backup_manifest_write(const gchar *directory)
   guint entries = 0;
   while ((name = g_dir_read_name(dir)) != NULL)
   {
-    if (!strcmp(name, "MANIFEST.sha256") || !strcmp(name, ".manifest.tmp"))
+    if (!strcmp(name, "MANIFEST.sha256") || g_str_has_prefix(name, ".manifest.tmp-"))
       continue;
     gchar *path = g_build_filename(directory, name, NULL);
     struct stat info;
@@ -118,12 +119,17 @@ gboolean backup_manifest_verify(const gchar *directory, gchar **error_message)
   gchar line[512], name[256], expected[65];
   guint64 expected_size;
   gboolean complete = FALSE;
+  gboolean has_version = FALSE;
   gboolean ok = TRUE;
   guint entries = 0;
   while (fgets(line, sizeof(line), file))
   {
     gchar *trimmed = g_strstrip(line);
-    if (!strncmp(trimmed, "version=", 8)) continue;
+    if (!strncmp(trimmed, "version=", 8))
+    {
+      has_version = !strcmp(trimmed + 8, "2");
+      continue;
+    }
     if (!strncmp(trimmed, "complete=", 9))
     {
       complete = !strcmp(trimmed + 9, "1");
@@ -149,9 +155,27 @@ gboolean backup_manifest_verify(const gchar *directory, gchar **error_message)
     entries++;
   }
   fclose(file);
+  if (ok)
+  {
+    GDir *dir = g_dir_open(directory, 0, NULL);
+    const gchar *extra;
+    while (dir && (extra = g_dir_read_name(dir)) != NULL)
+    {
+      if (!strcmp(extra, "MANIFEST.sha256") || g_str_has_prefix(extra, ".manifest.tmp-"))
+        continue;
+      if (!g_hash_table_contains(seen, extra))
+      {
+        struct stat extra_info;
+        if (lstat(g_build_filename(directory, extra, NULL), &extra_info) == 0 &&
+            S_ISREG(extra_info.st_mode)) ok = FALSE;
+        break;
+      }
+    }
+    if (dir) g_dir_close(dir);
+  }
   g_hash_table_destroy(seen);
   g_free(manifest);
-  ok = ok && complete && entries > 0;
+  ok = ok && has_version && complete && entries > 0;
   if (!ok && error_message)
     *error_message = g_strdup("manifest verification failed or incomplete");
   return ok;

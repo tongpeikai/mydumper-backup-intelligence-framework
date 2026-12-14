@@ -291,3 +291,7 @@ ctest --test-dir build --output-on-failure
 ```
 
 The project does not claim exactly-once recovery or source authenticity from a SHA-256 manifest alone. Database credentials and integration-instance settings are supplied externally.
+
+## v1.2.0 depth improvements
+
+The v1.2.0 release fixes the trace-index zero-value boundary, makes restore journal transitions participate in the worker decision path, and strengthens manifest commit verification against extra or stale regular files. The acceptance script now runs the selected build, records timings and binary hashes, and uses a constrained temporary directory. CTest labels identify the six contribution areas while preserving the upstream suite.
