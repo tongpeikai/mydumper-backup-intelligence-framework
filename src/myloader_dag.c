@@ -3,6 +3,136 @@
 #include "myloader/myloader.h"
 #include "myloader/myloader_table.h"
 
+typedef struct {
+  struct db_table *table;
+  GPtrArray *children;
+  guint indegree;
+  guint64 cost;
+  gboolean complete;
+  gboolean failed;
+} global_node;
+
+static GHashTable *global_nodes;
+static GMutex global_mutex;
+
+static global_node *global_get(struct db_table *dbt)
+{
+  if (!global_nodes)
+    global_nodes = g_hash_table_new(g_direct_hash, g_direct_equal);
+  global_node *node = g_hash_table_lookup(global_nodes, dbt);
+  if (!node)
+  {
+    node = g_new0(global_node, 1);
+    node->table = dbt;
+    node->children = g_ptr_array_new();
+    node->cost = dbt->count ? dbt->count : 1;
+    g_hash_table_insert(global_nodes, dbt, node);
+  }
+  return node;
+}
+
+static gboolean global_reaches(global_node *from, global_node *target,
+                               GHashTable *seen)
+{
+  if (from == target)
+    return TRUE;
+  if (g_hash_table_contains(seen, from))
+    return FALSE;
+  g_hash_table_add(seen, from);
+  for (guint i = 0; i < from->children->len; i++)
+    if (global_reaches(g_ptr_array_index(from->children, i), target, seen))
+      return TRUE;
+  return FALSE;
+}
+
+void myloader_dag_global_register(struct db_table *dbt)
+{
+  if (!dbt)
+    return;
+  g_mutex_lock(&global_mutex);
+  global_get(dbt);
+  g_mutex_unlock(&global_mutex);
+}
+
+gboolean myloader_dag_global_add_dependency(struct db_table *parent,
+                                            struct db_table *child)
+{
+  if (!parent || !child || parent == child)
+    return FALSE;
+  g_mutex_lock(&global_mutex);
+  global_node *p = global_get(parent), *c = global_get(child);
+  GHashTable *seen = g_hash_table_new(g_direct_hash, g_direct_equal);
+  gboolean ok = !global_reaches(c, p, seen) &&
+                !g_ptr_array_find(p->children, c, NULL);
+  if (ok)
+  {
+    g_ptr_array_add(p->children, c);
+    c->indegree++;
+  }
+  g_hash_table_destroy(seen);
+  g_mutex_unlock(&global_mutex);
+  return ok;
+}
+
+gboolean myloader_dag_global_ready(struct db_table *dbt)
+{
+  g_mutex_lock(&global_mutex);
+  global_node *node = global_get(dbt);
+  gboolean ready = !node->failed && !node->complete && node->indegree == 0;
+  g_mutex_unlock(&global_mutex);
+  return ready;
+}
+
+static guint64 global_path(global_node *node, GHashTable *seen)
+{
+  if (g_hash_table_contains(seen, node))
+    return 0;
+  g_hash_table_add(seen, node);
+  guint64 tail = 0;
+  for (guint i = 0; i < node->children->len; i++)
+  {
+    guint64 path = global_path(g_ptr_array_index(node->children, i), seen);
+    if (path > tail)
+      tail = path;
+  }
+  g_hash_table_remove(seen, node);
+  return node->cost + tail;
+}
+
+guint64 myloader_dag_global_priority(struct db_table *dbt)
+{
+  g_mutex_lock(&global_mutex);
+  GHashTable *seen = g_hash_table_new(g_direct_hash, g_direct_equal);
+  guint64 result = global_path(global_get(dbt), seen);
+  g_hash_table_destroy(seen);
+  g_mutex_unlock(&global_mutex);
+  return result;
+}
+
+void myloader_dag_global_complete(struct db_table *dbt)
+{
+  g_mutex_lock(&global_mutex);
+  global_node *node = global_get(dbt);
+  node->complete = TRUE;
+  for (guint i = 0; i < node->children->len; i++)
+  {
+    global_node *child = g_ptr_array_index(node->children, i);
+    if (child->indegree)
+      child->indegree--;
+  }
+  g_mutex_unlock(&global_mutex);
+}
+
+void myloader_dag_global_fail(struct db_table *dbt)
+{
+  g_mutex_lock(&global_mutex);
+  global_node *node = global_get(dbt);
+  node->failed = TRUE;
+  for (guint i = 0; i < node->children->len; i++)
+    ((global_node *) g_ptr_array_index(node->children, i))->failed = TRUE;
+  g_mutex_unlock(&global_mutex);
+}
+
 static gboolean dag_reaches(const struct db_table *dbt, guint current, guint target,
                             guint visited)
 {

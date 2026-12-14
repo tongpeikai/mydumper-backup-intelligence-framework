@@ -140,6 +140,10 @@ add_executable(test_framework_specialized
 target_include_directories(test_framework_specialized PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(test_framework_specialized ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES} ${OPENSSL_LINK_LIBRARIES})
 add_test(NAME framework_specialized COMMAND test_framework_specialized)
+add_executable(test_global_dag test_global_dag.c src/myloader_dag.c)
+target_include_directories(test_global_dag PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(test_global_dag ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME global_dag COMMAND test_global_dag)
 set_tests_properties(framework_specialized PROPERTIES
   LABELS "trace;throttle;scheduler;restore_dag;manifest;task_state")
 
