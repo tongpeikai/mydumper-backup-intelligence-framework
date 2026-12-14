@@ -1,0 +1,2 @@
+
+** (mydumper:1602): WARNING **: 13:17:35.656: Using --trx-tables options, binlog coordinates will not be accurate if you are writing to non transactional tables.

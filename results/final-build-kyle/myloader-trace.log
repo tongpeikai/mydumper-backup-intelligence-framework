@@ -1,0 +1,1456 @@
+** (myloader:3651): DEBUG: 13:22:15.075: [MNT] Using no configuration file
+** Message: 13:22:15.075: MyDumper restore version: 1.1.0-1
+** Message: 13:22:15.075: Using 2 loader threads
+** Message: 13:22:15.076: Using /tmp/.G3G9Z3 as FIFO directory and /tmp/.32F9Z3 as LOAD DATA temporary directory, please remove them if restoration fails
+
+** (myloader:3651): WARNING **: 13:22:15.129: zstd was not found in PATH, use --exec-per-thread for non default locations
+** Message: 13:22:15.146: Connection via default library settings using password:
+	Product: unknown
+	Host: 127.0.0.1
+	Port: 13306
+	User: audit_runner
+** Message: 13:22:15.147: Initializing initialize_worker_schema
+** (myloader:3651): DEBUG: 13:22:15.147: [I05] I-Thread 5: Starting import
+** (myloader:3651): DEBUG: 13:22:15.147: [I06] I-Thread 6: Starting import
+** (myloader:3651): DEBUG: 13:22:15.147: [CJT] Thread worker_loader_main_thread started
+** (myloader:3651): DEBUG: 13:22:15.147: [0x641c397080d0] process_filename_queue <- metadata (0)
+** (myloader:3651): DEBUG: 13:22:15.147: [IQT_worker] process_filename_queue -> metadata (0)
+** (myloader:3651): DEBUG: 13:22:15.147: [IQT_worker] process_file_type_queue <- metadata (METADATA_GLOBAL)
+** (myloader:3651): DEBUG: 13:22:15.147: [0x641c39707880] process_file_type_queue -> metadata (METADATA_GLOBAL)
+** (myloader:3651): DEBUG: 13:22:15.147: [MDT] Reading metadata: /tmp/dump-trace/metadata
+** (myloader:3651): DEBUG: 13:22:15.147: [MDT] Config file loaded
+** (myloader:3651): DEBUG: 13:22:15.147: [MDT] metadata: quote character is `
+** Message: 13:22:15.147: myloader_session_variables found on metadata
+** (myloader:3651): DEBUG: 13:22:15.147: [MDT] Ignoring [config] from metadata as it was already processed
+** (myloader:3651): DEBUG: 13:22:15.147: [MDT] Ignoring [myloader_session_variables] from metadata as it was already processed
+** Message: 13:22:15.147: Change master will be executed for channel: default channel
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Adding database: audit_src -> audit_src
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] real_table_name= t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] New dbt: audit_trace t t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] g_hash_table_insert(conf->table_hash, `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] refresh_table_list requested
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] refresh_table_list denied
+** Message: 13:22:15.148: metadata pushed
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] refresh_table_list requested
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] refresh_table_list granted
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_list inserting: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00008.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00014.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00017.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00005.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00026.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00025.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00001.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00003.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00002.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00024.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00013.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00014.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00017.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00005.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00017.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00008.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00005.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00008.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00014.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00026.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00026.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00030.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00025.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00021.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00025.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- .restore-state.log (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00001.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00016.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00001.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- MANIFEST.sha256 (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00007.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00006.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t-schema.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00011.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00031.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00022.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00012.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00009.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00003.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00018.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00003.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00029.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00010.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] process_file_type_queue -> audit_src.t.00008.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00002.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00002.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00024.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00015.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00013.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00013.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00027.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00030.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00028.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00030.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00023.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00021.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00021.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> .restore-state.log (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- .restore-state.log (IGNORED)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00024.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00016.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00004.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00016.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> MANIFEST.sha256 (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00007.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- MANIFEST.sha256 (IGNORED)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00020.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00007.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> IGNORED = -1
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] process_file_type_queue -> audit_src.t.00014.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t-schema.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src.t.00019.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t-schema.sql.gz (SCHEMA_TABLE)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- audit_src-schema-create.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00006.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00006.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] process_filename_queue <- END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c397080d0] Intermediate queue: Sending END job
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> IGNORED = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00011.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00011.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00031.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00031.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] process_file_type_queue -> audit_src.t.00005.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00022.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00022.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00012.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00012.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] process_file_type_queue -> audit_src.t.00025.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00009.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00009.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00018.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00018.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00029.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00029.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00010.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00010.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] process_file_type_queue -> audit_src.t.00003.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00015.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00015.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] process_file_type_queue -> audit_src.t.00026.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00027.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00027.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] process_file_type_queue -> audit_src.t.00001.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] process_file_type_queue -> audit_src.t.00013.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_TABLE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00028.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00028.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00023.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00023.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00004.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00004.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00020.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00020.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src.t.00019.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src.t.00019.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> audit_src-schema-create.sql.gz (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_file_type_queue <- audit_src-schema-create.sql.gz (SCHEMA_CREATE)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] Process filename ended
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> SCHEMA_CREATE = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing SCHEMA_TABLE <> SCHEMA_CREATE = 1
+** Message: 13:22:15.148: start_database
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] Process filename ended
+** (myloader:3651): DEBUG: 13:22:15.148: [MNT] Creating schema audit_trace as /tmp/dump-trace/audit_trace-schema-create.sql not found
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] Process filename ended
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] process_file_type_queue -> audit_src-schema-create.sql.gz (SCHEMA_CREATE)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] trying to remove: audit_src-schema-create.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] process_file_type_queue -> audit_src.t-schema.sql.gz (SCHEMA_TABLE)
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] Processing table filename: audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707a70] myl_open /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] process_file_type_queue -> audit_src.t.00017.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] process_file_type_queue -> audit_src.t.00021.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] process_file_type_queue -> audit_src.t.00024.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707c60] process_file_type_queue -> audit_src.t.00030.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing IGNORED <> DATA = 1
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] comparing DATA <> DATA = 0
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] process_filename_queue -> END (0)
+** (myloader:3651): DEBUG: 13:22:15.148: [IQT_worker] Process filename ended
+** (myloader:3651): DEBUG: 13:22:15.148: [0x641c39707690] process_file_type_queue -> audit_src.t.00016.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00002.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] process_file_type_queue -> audit_src.t.00011.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c397080d0] process_file_type_queue <- END (FILENAME_ENDED)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00031.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c397080d0] comparing IGNORED <> FILENAME_ENDED = -1
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c397080d0] Intermediate thread: SHUTDOWN
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c397080d0] wait_file_type_to_complete :: Starting
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00012.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707a70] parse_create_table_from_file starting on /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00009.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> audit_src.t.00022.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] process_file_type_queue -> audit_src.t.00007.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00029.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> audit_src.t.00010.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> audit_src.t.00015.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> audit_src.t.00028.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00023.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] process_file_type_queue -> audit_src.t.00004.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> audit_src.t.00020.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00019.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] process_file_type_queue -> audit_src.t.00018.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> audit_src.t.00027.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> audit_src.t.00006.sql.gz (DATA)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] Searching for dbt with key: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> MANIFEST.sha256 (IGNORED)
+
+** (myloader:3651): WARNING **: 13:22:15.149: Filename MANIFEST.sha256 has been ignored
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue -> END (FILENAME_ENDED)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707690] process_file_type_queue <- FILENAME_ENDED
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> .restore-state.log (IGNORED)
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] table_unlock:: audit_trace t
+
+** (myloader:3651): WARNING **: 13:22:15.149: Filename .restore-state.log has been ignored
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] No threads sleeping
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue -> END (FILENAME_ENDED)
+** (myloader:3651): DEBUG: 13:22:15.149: [0x641c39707c60] process_file_type_queue <- FILENAME_ENDED
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] process_file_type_queue -> END (FILENAME_ENDED)
+** (myloader:3651): DEBUG: 13:22:15.149: [MDT] process_file_type_queue <- FILENAME_ENDED
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] IS_TRX_TABLE: audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] IS_ALTER_TABLE_PRESENT: audit_trace.t
+** Message: 13:22:15.150: Fast index creation will be used for table: audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] Index for table audit_trace t will be ALTER TABLE `t` 
+ ADD  KEY `idx_bucket` (`bucket`);
+
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] myl_close /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] parse_create_table_from_file ended on /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] schema push /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] schema_job_queue <- SCHEMA_TABLE_JOB (sorted)
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] process_file_type_queue -> END (FILENAME_ENDED)
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c39707a70] process_file_type_queue <- FILENAME_ENDED
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c397080d0] wait_file_type_to_complete :: All threads joined
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c397080d0] schema_job_queue <- SCHEMA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.150: [0x641c397080d0] wait_file_type_to_complete :: Completed
+** (myloader:3651): DEBUG: 13:22:15.173: [0x641c397086d0] Executing set session
+** (myloader:3651): DEBUG: 13:22:15.173: [0x641c39708730] Executing set session
+** (myloader:3651): DEBUG: 13:22:15.173: [MNT] Thread 0: Connection 167 granted
+** (myloader:3651): DEBUG: 13:22:15.176: [0x641c39708730] Releasing connection: 167
+** (myloader:3651): DEBUG: 13:22:15.176: [0x641c39708730] Returning connection to pool: 167
+** Message: 13:22:15.176: start_worker_schema
+** (myloader:3651): DEBUG: 13:22:15.176: [S03] S-Thread 3: Starting import
+** (myloader:3651): DEBUG: 13:22:15.176: [S03] schema_job_queue -> SCHEMA_TABLE_JOB
+** (myloader:3651): DEBUG: 13:22:15.176: [S03] Restoring /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.176: [S03] Thread 3: restoring table audit_trace.t from /tmp/dump-trace/audit_src.t-schema.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.176: [S03] Thread 3: Creating table audit_trace.t from content in /tmp/dump-trace/audit_src.t-schema.sql.gz. On db: audit_src
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] S-Thread 4: Starting import
+** (myloader:3651): DEBUG: 13:22:15.176: [S03] Thread 3: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] schema_job_queue -> SCHEMA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] SCHEMA_PROCESS_ENDED 
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] schema_job_queue <- SCHEMA_ENDED
+** (myloader:3651): DEBUG: 13:22:15.176: [MNT] Waiting schema worker to finish
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] schema_job_queue -> SCHEMA_ENDED
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] refresh_table_list requested
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] refresh_table_list granted
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] table_list inserting: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] table_lock:: audit_trace t
+** Message: 13:22:15.176: L-Thread 1: Starting import
+** (myloader:3651): DEBUG: 13:22:15.176: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] table_unlock:: audit_trace t
+** Message: 13:22:15.176: L-Thread 2: Starting import
+** (myloader:3651): DEBUG: 13:22:15.176: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.176: [S04] S-Thread 4: Import completed
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] data_control_queue -> REQUEST_DATA_JOB (0 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] No job available
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] Thread will be waiting | all_jobs_are_enqueued: 0 | giveup: 0
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] No job available
+** (myloader:3651): DEBUG: 13:22:15.176: [CJT] Thread will be waiting | all_jobs_are_enqueued: 0 | giveup: 0
+** (myloader:3651): DEBUG: 13:22:15.186: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.186: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] Thread 3: Table audit_trace.t created. Tables that pass created stage: 0 of 1
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] restore_dag ready table=t deps=14 critical_path=4200
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] data_control_queue <- WAKE_DATA_THREAD
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] schema_job_queue -> SCHEMA_ENDED
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] refresh_table_list requested
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] refresh_table_list granted
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_list inserting: `audit_src`.`t`
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [S03] S-Thread 3: Import completed
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue -> WAKE_DATA_THREAD (2 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Waking up threads
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Waking up threads
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue -> REQUEST_DATA_JOB (0 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] restore_dag dispatch table=t deps=14 critical_path=4100
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] restore_dag ready table=t deps=14 critical_path=4100
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue -> REQUEST_DATA_JOB (0 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] restore_dag dispatch table=t deps=14 critical_path=4000
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] data_control_queue <- FILE_TYPE_ENDED
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] Schema worker finished
+** (myloader:3651): DEBUG: 13:22:15.186: [MNT] Waiting control job to finish
+** (myloader:3651): DEBUG: 13:22:15.186: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue -> FILE_TYPE_ENDED (0 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Checking if index on audit_trace t is possible to enqueu
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Indexes on audit_trace t are not possible yet dbt->schema_state 4 5 
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] data_control_queue -> REQUEST_DATA_JOB (0 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.186: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 31
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] audit_trace.t Reached max thread CREATED
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] No job available
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Closing idle connection: 167
+** (myloader:3651): DEBUG: 13:22:15.186: [CJT] Thread will be waiting | all_jobs_are_enqueued: 1 | giveup: 0
+** (myloader:3651): DEBUG: 13:22:15.187: [T01] Restoring audit_src.t.00001.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.187: [T01] Thread 1: restoring audit_trace.t part 7 of 29 from audit_src.t.00001.sql.gz | Progress 1 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.187: [T01] myl_open /tmp/dump-trace/audit_src.t.00001.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.187: [T02] Restoring audit_src.t.00002.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.187: [T02] Thread 2: restoring audit_trace.t part 13 of 29 from audit_src.t.00002.sql.gz | Progress 2 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.187: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.187: [T02] myl_open /tmp/dump-trace/audit_src.t.00002.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.201: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.256: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.256: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.256: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.257: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.257: [T01] myl_close audit_src.t.00001.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 30
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00003.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.258: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.258: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.259: [T01] Restoring audit_src.t.00003.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.259: [T01] Thread 1: restoring audit_trace.t part 5 of 28 from audit_src.t.00003.sql.gz | Progress 3 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.259: [T01] myl_open /tmp/dump-trace/audit_src.t.00003.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.259: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.260: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.260: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.260: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.261: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.261: [T02] myl_close audit_src.t.00002.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 29
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00004.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.262: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.262: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.263: [T02] Restoring audit_src.t.00004.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.263: [T02] Thread 2: restoring audit_trace.t part 25 of 27 from audit_src.t.00004.sql.gz | Progress 4 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.263: [T02] myl_open /tmp/dump-trace/audit_src.t.00004.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.264: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.286: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.286: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.286: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.287: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.287: [T01] myl_close audit_src.t.00003.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 28
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00005.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.288: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.288: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.290: [T01] Restoring audit_src.t.00005.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.290: [T01] Thread 1: restoring audit_trace.t part 3 of 26 from audit_src.t.00005.sql.gz | Progress 5 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.290: [T01] myl_open /tmp/dump-trace/audit_src.t.00005.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.291: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.292: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.292: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.292: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.294: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.294: [T02] myl_close audit_src.t.00004.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 27
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00006.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.295: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] Restoring audit_src.t.00006.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] Thread 2: restoring audit_trace.t part 30 of 25 from audit_src.t.00006.sql.gz | Progress 6 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.295: [T02] myl_open /tmp/dump-trace/audit_src.t.00006.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.296: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.317: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.317: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.317: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.318: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] myl_close audit_src.t.00005.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 26
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00007.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.318: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.318: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.319: [T01] Restoring audit_src.t.00007.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.319: [T01] Thread 1: restoring audit_trace.t part 19 of 24 from audit_src.t.00007.sql.gz | Progress 7 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.319: [T01] myl_open /tmp/dump-trace/audit_src.t.00007.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.320: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.322: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.322: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.323: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.324: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.324: [T02] myl_close audit_src.t.00006.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 25
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00008.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.325: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.325: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.326: [T02] Restoring audit_src.t.00008.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.326: [T02] Thread 2: restoring audit_trace.t part 1 of 23 from audit_src.t.00008.sql.gz | Progress 8 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.326: [T02] myl_open /tmp/dump-trace/audit_src.t.00008.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.327: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.343: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.343: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.343: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.344: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.344: [T01] myl_close audit_src.t.00007.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 24
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00009.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.345: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.345: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.346: [T01] Restoring audit_src.t.00009.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.346: [T01] Thread 1: restoring audit_trace.t part 18 of 22 from audit_src.t.00009.sql.gz | Progress 9 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.346: [T01] myl_open /tmp/dump-trace/audit_src.t.00009.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.347: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.352: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.352: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.352: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.353: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.353: [T02] myl_close audit_src.t.00008.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 23
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00010.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.354: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.354: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.355: [T02] Restoring audit_src.t.00010.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.355: [T02] Thread 2: restoring audit_trace.t part 21 of 21 from audit_src.t.00010.sql.gz | Progress 10 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.355: [T02] myl_open /tmp/dump-trace/audit_src.t.00010.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.356: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.373: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.373: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.373: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.374: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.374: [T01] myl_close audit_src.t.00009.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.374: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.374: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.374: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.374: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.374: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.374: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.374: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 22
+** (myloader:3651): DEBUG: 13:22:15.374: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.374: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.374: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00011.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.375: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.375: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.375: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.375: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.375: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.375: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.375: [T01] Restoring audit_src.t.00011.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.375: [T01] Thread 1: restoring audit_trace.t part 14 of 20 from audit_src.t.00011.sql.gz | Progress 11 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.375: [T01] myl_open /tmp/dump-trace/audit_src.t.00011.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.376: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.379: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.379: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.379: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.380: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.380: [T02] myl_close audit_src.t.00010.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 21
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00012.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.381: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] Restoring audit_src.t.00012.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] Thread 2: restoring audit_trace.t part 17 of 19 from audit_src.t.00012.sql.gz | Progress 12 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.381: [T02] myl_open /tmp/dump-trace/audit_src.t.00012.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.382: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.399: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.399: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.400: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.401: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] myl_close audit_src.t.00011.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 20
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00013.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.401: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.401: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.402: [T01] Restoring audit_src.t.00013.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.402: [T01] Thread 1: restoring audit_trace.t part 8 of 18 from audit_src.t.00013.sql.gz | Progress 13 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.402: [T01] myl_open /tmp/dump-trace/audit_src.t.00013.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.403: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.406: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.407: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.407: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.407: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.407: [T02] myl_close audit_src.t.00012.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 19
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00014.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.408: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.408: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.409: [T02] Restoring audit_src.t.00014.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.409: [T02] Thread 2: restoring audit_trace.t part 2 of 17 from audit_src.t.00014.sql.gz | Progress 14 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.409: [T02] myl_open /tmp/dump-trace/audit_src.t.00014.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.410: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.433: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.433: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.433: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.434: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.434: [T01] myl_close audit_src.t.00013.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 18
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00015.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.435: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] Restoring audit_src.t.00015.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] Thread 1: restoring audit_trace.t part 22 of 16 from audit_src.t.00015.sql.gz | Progress 15 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.435: [T01] myl_open /tmp/dump-trace/audit_src.t.00015.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.436: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.438: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.438: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.438: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.439: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.439: [T02] myl_close audit_src.t.00014.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 17
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00016.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.440: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] Restoring audit_src.t.00016.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] Thread 2: restoring audit_trace.t part 14 of 15 from audit_src.t.00016.sql.gz | Progress 16 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.440: [T02] myl_open /tmp/dump-trace/audit_src.t.00016.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.441: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.466: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.466: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.466: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.467: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.467: [T01] myl_close audit_src.t.00015.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 16
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00017.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.468: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] Restoring audit_src.t.00017.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] Thread 1: restoring audit_trace.t part 9 of 14 from audit_src.t.00017.sql.gz | Progress 17 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.468: [T01] myl_open /tmp/dump-trace/audit_src.t.00017.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.469: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.470: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.470: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.470: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.471: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] myl_close audit_src.t.00016.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 15
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00018.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.471: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.471: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.472: [T02] Restoring audit_src.t.00018.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.472: [T02] Thread 2: restoring audit_trace.t part 29 of 13 from audit_src.t.00018.sql.gz | Progress 18 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.472: [T02] myl_open /tmp/dump-trace/audit_src.t.00018.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.473: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.497: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.497: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.497: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.498: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.498: [T01] myl_close audit_src.t.00017.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 14
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00019.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.499: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] Restoring audit_src.t.00019.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] Thread 1: restoring audit_trace.t part 28 of 12 from audit_src.t.00019.sql.gz | Progress 19 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.499: [T01] myl_open /tmp/dump-trace/audit_src.t.00019.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.500: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.500: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.500: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.501: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.501: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.501: [T02] myl_close audit_src.t.00018.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 13
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00020.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.502: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.502: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.503: [T02] Restoring audit_src.t.00020.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.503: [T02] Thread 2: restoring audit_trace.t part 27 of 11 from audit_src.t.00020.sql.gz | Progress 20 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.503: [T02] myl_open /tmp/dump-trace/audit_src.t.00020.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.503: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.527: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.527: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.527: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.529: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.529: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.529: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.529: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.529: [T01] myl_close audit_src.t.00019.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 12
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00021.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.530: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.530: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.531: [T01] Restoring audit_src.t.00021.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.531: [T01] Thread 1: restoring audit_trace.t part 10 of 10 from audit_src.t.00021.sql.gz | Progress 21 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.531: [T01] myl_open /tmp/dump-trace/audit_src.t.00021.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.531: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.556: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.556: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.556: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.567: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.567: [T02] myl_close audit_src.t.00020.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.567: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.567: [T01] myl_close audit_src.t.00021.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.567: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.567: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.567: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.567: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.567: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 10
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00022.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.568: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.568: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 10
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00023.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.568: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.568: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.569: [T02] Restoring audit_src.t.00022.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.569: [T02] Thread 2: restoring audit_trace.t part 18 of 8 from audit_src.t.00022.sql.gz | Progress 22 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.569: [T02] myl_open /tmp/dump-trace/audit_src.t.00022.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.569: [T01] Restoring audit_src.t.00023.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.569: [T01] Thread 1: restoring audit_trace.t part 23 of 8 from audit_src.t.00023.sql.gz | Progress 23 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.569: [T01] myl_open /tmp/dump-trace/audit_src.t.00023.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.570: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.570: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.596: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.596: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.596: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.598: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.598: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.598: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.598: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.598: [T02] myl_close audit_src.t.00022.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.598: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.598: [T01] myl_close audit_src.t.00023.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.598: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.598: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.598: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.598: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 8
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00024.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.599: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.599: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 8
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00025.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.599: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.599: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.600: [T02] Restoring audit_src.t.00024.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.600: [T02] Thread 2: restoring audit_trace.t part 11 of 6 from audit_src.t.00024.sql.gz | Progress 24 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.600: [T02] myl_open /tmp/dump-trace/audit_src.t.00024.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.600: [T01] Restoring audit_src.t.00025.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.600: [T01] Thread 1: restoring audit_trace.t part 4 of 6 from audit_src.t.00025.sql.gz | Progress 25 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.600: [T01] myl_open /tmp/dump-trace/audit_src.t.00025.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.600: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.601: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.630: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.630: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.630: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.630: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.630: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.630: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.631: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.631: [T02] myl_close audit_src.t.00024.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.631: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.631: [T01] myl_close audit_src.t.00025.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 6
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00026.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 6
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00027.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.632: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.632: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.633: [T02] Restoring audit_src.t.00026.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.633: [T02] Thread 2: restoring audit_trace.t part 6 of 4 from audit_src.t.00026.sql.gz | Progress 26 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.633: [T02] myl_open /tmp/dump-trace/audit_src.t.00026.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.633: [T01] Restoring audit_src.t.00027.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.633: [T01] Thread 1: restoring audit_trace.t part 30 of 4 from audit_src.t.00027.sql.gz | Progress 27 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.633: [T01] myl_open /tmp/dump-trace/audit_src.t.00027.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.633: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.634: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.663: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.663: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.663: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.664: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.664: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.664: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.665: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.665: [T02] myl_close audit_src.t.00026.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.665: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.665: [T01] myl_close audit_src.t.00027.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 4
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00028.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 4
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00029.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.666: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.666: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.667: [T02] Restoring audit_src.t.00028.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.667: [T02] Thread 2: restoring audit_trace.t part 23 of 2 from audit_src.t.00028.sql.gz | Progress 28 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.667: [T02] myl_open /tmp/dump-trace/audit_src.t.00028.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.668: [T02] Thread 2: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.668: [T01] Restoring audit_src.t.00029.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.668: [T01] Thread 1: restoring audit_trace.t part 20 of 2 from audit_src.t.00029.sql.gz | Progress 29 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.668: [T01] myl_open /tmp/dump-trace/audit_src.t.00029.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.669: [T01] Thread 1: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.698: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.698: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.698: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.698: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.698: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.698: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.699: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.699: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.699: [T01] myl_close audit_src.t.00029.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.699: [T02] myl_close audit_src.t.00028.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.699: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.699: [T01] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.699: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.699: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.699: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.699: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 2
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00030.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.700: [T01] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.700: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 2
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] audit_trace.t sending JOB_RESTORE_FILENAME: audit_src.t.00031.sql.gz, threads: 2, prohibiting finish
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] job available in give_me_next_data_job_conf
+** (myloader:3651): DEBUG: 13:22:15.700: [CJT] data_job_queue <- DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] data_job_queue -> DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.700: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.701: [T01] Restoring audit_src.t.00030.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.701: [T01] Thread 1: restoring audit_trace.t part 11 of 0 from audit_src.t.00030.sql.gz | Progress 30 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.701: [T01] myl_open /tmp/dump-trace/audit_src.t.00030.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.701: [T02] Restoring audit_src.t.00031.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.701: [T02] Thread 2: restoring audit_trace.t part 16 of 0 from audit_src.t.00031.sql.gz | Progress 31 of 31. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.701: [T01] Thread 1: Connection 168 granted
+** (myloader:3651): DEBUG: 13:22:15.701: [T02] myl_open /tmp/dump-trace/audit_src.t.00031.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.702: [T02] Thread 2: Connection 166 granted
+** (myloader:3651): DEBUG: 13:22:15.703: [0x641c397086d0] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.703: [0x641c397086d0] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.703: [0x641c397086d0] Releasing connection: 166
+** (myloader:3651): DEBUG: 13:22:15.704: [0x641c397086d0] Returning connection to pool: 166
+** (myloader:3651): DEBUG: 13:22:15.704: [T02] myl_close audit_src.t.00031.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.705: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.705: [T02] audit_trace.t: done job, threads 1
+** (myloader:3651): DEBUG: 13:22:15.705: [T02] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.705: [T02] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] data_control_queue -> REQUEST_DATA_JOB (1 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 1
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] No remaining jobs on audit_trace.t and 1 1 1
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] No more tables to check 0
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] No job available
+** (myloader:3651): DEBUG: 13:22:15.705: [CJT] Closing idle connection: 166
+** (myloader:3651): DEBUG: 13:22:15.706: [CJT] Thread will be waiting | all_jobs_are_enqueued: 1 | giveup: 0
+** (myloader:3651): DEBUG: 13:22:15.722: [0x641c39708730] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.722: [0x641c39708730] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.722: [0x641c39708730] Releasing connection: 168
+** (myloader:3651): DEBUG: 13:22:15.723: [0x641c39708730] Returning connection to pool: 168
+** (myloader:3651): DEBUG: 13:22:15.723: [T01] myl_close audit_src.t.00030.sql.gz
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] audit_trace.t: done job, threads 0
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] data_control_queue <- REQUEST_DATA_JOB
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] data_control_queue -> REQUEST_DATA_JOB (2 loaders waiting)
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] Thread is asking for job
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] DB: audit_trace Table: t Schema State: 4 remaining_jobs: 0
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] No remaining jobs on audit_trace.t and 1 0 0
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] Checking if index on audit_trace t is possible to enqueu
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] Creating index on audit_trace t 
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] Thread 0: Enqueuing index for table: audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] index_queue <- JOB_RESTORE_STRING: audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] audit_trace.t queuing indexes, voting for finish
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] No more tables to check 1
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] No job available
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] Giving up...
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] data_job_queue <- DATA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.724: [I05] index_queue -> JOB_RESTORE_STRING: audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.724: [T02] data_job_queue -> DATA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.724: [T02] data_job_queue <- DATA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.724: [T02] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.724: [T02] Checking if index on audit_trace t is possible to enqueu
+** (myloader:3651): DEBUG: 13:22:15.724: [T02] Indexes on audit_trace t are not possible yet dbt->schema_state 6 5 
+** (myloader:3651): DEBUG: 13:22:15.724: [T02] table_unlock:: audit_trace t
+** Message: 13:22:15.724: L-Thread 2: ending
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] data_job_queue -> DATA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] data_job_queue <- DATA_PROCESS_ENDED
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] Checking if index on audit_trace t is possible to enqueu
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] Indexes on audit_trace t are not possible yet dbt->schema_state 6 5 
+** (myloader:3651): DEBUG: 13:22:15.724: [T01] table_unlock:: audit_trace t
+** Message: 13:22:15.724: L-Thread 1: ending
+** (myloader:3651): DEBUG: 13:22:15.724: [I05] Thread 5: Restoring Job
+** (myloader:3651): DEBUG: 13:22:15.724: [I05] Restoring index
+** (myloader:3651): DEBUG: 13:22:15.724: [I05] Thread 5: restoring indexes audit_trace.t from index. Tables 0 of 1 completed
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] optimize_keys_all_tables_queue <- 1 (2 times)
+** (myloader:3651): DEBUG: 13:22:15.724: [CJT] Thread worker_loader_main_thread finished
+** (myloader:3651): DEBUG: 13:22:15.725: [MNT] Control job to finished
+** (myloader:3651): DEBUG: 13:22:15.725: [MNT] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.725: [MNT] Checking if index on audit_trace t is possible to enqueu
+** (myloader:3651): DEBUG: 13:22:15.725: [MNT] Indexes on audit_trace t are not possible yet dbt->schema_state 6 5 
+** (myloader:3651): DEBUG: 13:22:15.725: [MNT] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.725: [MNT] Sending SHUTDOWN to index threads
+** (myloader:3651): DEBUG: 13:22:15.725: [I06] index_queue -> JOB_SHUTDOWN
+** (myloader:3651): DEBUG: 13:22:15.725: [I06] Closing idle connection: 168
+** (myloader:3651): DEBUG: 13:22:15.726: [I06] data_control_queue <- WAKE_DATA_THREAD
+** (myloader:3651): DEBUG: 13:22:15.726: [I06] I-Thread 6: ending
+** (myloader:3651): DEBUG: 13:22:15.738: [I05] Thread 5: Connection 169 granted
+** (myloader:3651): DEBUG: 13:22:15.988: [0x641c397086d0] Releasing connection: 169
+** (myloader:3651): DEBUG: 13:22:15.989: [0x641c397086d0] Returning connection to pool: 169
+** (myloader:3651): DEBUG: 13:22:15.989: [0x641c397086d0] Closing idle connection: 169
+** (myloader:3651): DEBUG: 13:22:15.989: [I05] table_lock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.989: [I05] table_unlock:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.989: [I05] data_control_queue <- WAKE_DATA_THREAD
+** (myloader:3651): DEBUG: 13:22:15.989: [I05] index_queue -> JOB_SHUTDOWN
+** (myloader:3651): DEBUG: 13:22:15.989: [I05] data_control_queue <- WAKE_DATA_THREAD
+** (myloader:3651): DEBUG: 13:22:15.989: [I05] I-Thread 5: ending
+** (myloader:3651): DEBUG: 13:22:15.989: [MNT] Indexes completed
+** Message: 13:22:15.989: Thread 7: Starting post import task over table
+** (myloader:3651): DEBUG: 13:22:15.989: [T07] Thread 7: Shutting down
+** (myloader:3651): DEBUG: 13:22:15.989: [T07] Thread 7: Shutting down
+** (myloader:3651): DEBUG: 13:22:15.989: [T07] Thread 7: Shutting down
+** (myloader:3651): DEBUG: 13:22:15.989: [T07] Thread 7: ending
+** (myloader:3651): DEBUG: 13:22:15.990: [MNT] Starting checksums
+** Message: 13:22:15.990: DBT checksums: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.990: [MNT] checksum_dbt_template:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.991: [MNT] checksum_dbt_template:: function executed: audit_trace t
+** Message: 13:22:15.991: Structure checksum confirmed for audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.991: [MNT] checksum_dbt_template:: audit_trace t
+** (myloader:3651): DEBUG: 13:22:15.992: [MNT] checksum_dbt_template:: function executed: audit_trace t
+** Message: 13:22:15.992: Schema index checksum confirmed for audit_trace.t
+** (myloader:3651): DEBUG: 13:22:15.992: [MNT] DBT checksums done
+** Message: 13:22:15.992: Schema create checksum confirmed for audit_trace
+** Message: 13:22:15.993: Restore completed

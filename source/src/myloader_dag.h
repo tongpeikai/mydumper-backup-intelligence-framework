@@ -1,0 +1,12 @@
+#ifndef MYLOADER_DAG_H
+#define MYLOADER_DAG_H
+#include <glib.h>
+struct db_table;
+void myloader_dag_init(struct db_table *dbt);
+void myloader_dag_refresh(struct db_table *dbt);
+gboolean myloader_dag_ready(struct db_table *dbt);
+guint64 myloader_dag_priority(struct db_table *dbt);
+void myloader_dag_fail(struct db_table *dbt);
+gboolean myloader_dag_blocked(struct db_table *dbt);
+gint myloader_dag_compare(gconstpointer a, gconstpointer b, gpointer unused);
+#endif

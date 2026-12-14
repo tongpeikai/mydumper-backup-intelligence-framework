@@ -1,0 +1,4 @@
+threads,dump_elapsed,load_elapsed,source_rows,target_rows,source_checksum,target_checksum,source_indexes,target_indexes
+2,0:00.11,0:00.89,300100,300100,555771402,555771402,2,2
+4,0:00.11,0:00.75,300100,300100,555771402,555771402,2,2
+8,0:00.14,0:00.73,300100,300100,555771402,555771402,2,2

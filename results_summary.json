@@ -1,0 +1,8 @@
+{
+  "project": "MyDumper Backup Reliability & Intelligence Framework",
+  "build": {"directory": "build-kyle", "mydumper_sha256": "e61e0f2c0a046e81479648dc75487e403ce4905bd5ea3b0422ddc3a2f8e89401", "myloader_sha256": "c09a19effe75a7a07a43ae89fb17eb3db29a6df0aa65c3e26dc1a232b65ef05b"},
+  "ctest": {"passed": 31, "failed": 0},
+  "final_integration": {"threads": [2,4,8], "rows": 300100, "checksum": 555771402, "indexes": 2, "dump_elapsed": ["0:00.11","0:00.11","0:00.14"], "load_elapsed": ["0:00.89","0:00.75","0:00.73"]},
+  "runtime_evidence": {"trace_json": true, "dag_ready_dispatch": true, "adaptive_throttle_increased_usleep": 10000, "manifest_tamper_rejected": true, "unknown_commit_blocked": true},
+  "remote_release": false
+}

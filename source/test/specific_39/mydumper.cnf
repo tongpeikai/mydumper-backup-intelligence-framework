@@ -1,0 +1,5 @@
+[mydumper]
+database=specific_39
+outputdir=/tmp/data
+set-names=binary
+hex-blob=1

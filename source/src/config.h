@@ -1,0 +1,23 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define VERSION "1.1.0-1"
+/* #undef WITH_BINLOG */
+#define WITH_SSL
+#define DEFAULTS_FILE "/etc/mydumper.cnf"
+
+#if   defined(LIBMYSQL_VERSION)
+#define MYSQL_VERSION_STR LIBMYSQL_VERSION
+#define DB_LIBRARY "MySQL"
+#elif defined(MARIADB_CLIENT_VERSION_STR)
+#define MYSQL_VERSION_STR MARIADB_CLIENT_VERSION_STR
+#define DB_LIBRARY "MariaDB"
+#elif defined(MYSQL_VERSION_NUMBER)
+#define MYSQL_VERSION_STR MYSQL_VERSION_NUMBER
+#define DB_LIBRARY "MySQL"
+#else
+#define MYSQL_VERSION_STR MYSQL_SERVER_VERSION
+#define DB_LIBRARY "MySQL"
+#endif
+
+#endif

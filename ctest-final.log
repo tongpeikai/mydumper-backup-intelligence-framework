@@ -1,0 +1,68 @@
+Internal ctest changing into directory: /home/kyle/mydumper-audit/source/build-kyle
+Test project /home/kyle/mydumper-audit/source/build-kyle
+      Start  1: global_variables_rollback
+ 1/31 Test  #1: global_variables_rollback ...................   Passed    0.00 sec
+      Start  2: alter_table_termination
+ 2/31 Test  #2: alter_table_termination .....................   Passed    0.00 sec
+      Start  3: config_section_parse
+ 3/31 Test  #3: config_section_parse ........................   Passed    0.01 sec
+      Start  4: checksum_routine
+ 4/31 Test  #4: checksum_routine ............................   Passed    0.00 sec
+      Start  5: view_database_mapping
+ 5/31 Test  #5: view_database_mapping .......................   Passed    0.00 sec
+      Start  6: checksum_view
+ 6/31 Test  #6: checksum_view ...............................   Passed    0.00 sec
+      Start  7: restore_connection_loss
+ 7/31 Test  #7: restore_connection_loss .....................   Passed    0.00 sec
+      Start  8: transaction_replay
+ 8/31 Test  #8: transaction_replay ..........................   Passed    0.15 sec
+      Start  9: index_tail_connections
+ 9/31 Test  #9: index_tail_connections ......................   Passed    0.00 sec
+      Start 10: idle_connections
+10/31 Test #10: idle_connections ............................   Passed    0.00 sec
+      Start 11: trigger_checksum_flags
+11/31 Test #11: trigger_checksum_flags ......................   Passed    0.00 sec
+      Start 12: trigger_checksum_skip_index
+12/31 Test #12: trigger_checksum_skip_index .................   Passed    0.00 sec
+      Start 13: cancel_dump
+13/31 Test #13: cancel_dump .................................   Passed    0.00 sec
+      Start 14: checksum_missing
+14/31 Test #14: checksum_missing ............................   Passed    0.00 sec
+      Start 15: use_defer_livelock
+15/31 Test #15: use_defer_livelock ..........................   Passed    0.00 sec
+      Start 16: myloader_aws_session
+16/31 Test #16: myloader_aws_session ........................   Passed    0.01 sec
+      Start 17: verbose_debug
+17/31 Test #17: verbose_debug ...............................   Passed    0.10 sec
+      Start 18: string_pk_planner_utils
+18/31 Test #18: string_pk_planner_utils .....................   Passed    0.00 sec
+      Start 19: encryption_option
+19/31 Test #19: encryption_option ...........................   Passed    0.00 sec
+      Start 20: config_file_double_free
+20/31 Test #20: config_file_double_free .....................   Passed    0.41 sec
+      Start 21: binary_introducer
+21/31 Test #21: binary_introducer ...........................   Passed    0.03 sec
+      Start 22: clickhouse_format
+22/31 Test #22: clickhouse_format ...........................   Passed    0.14 sec
+      Start 23: stream_load_data_deadlock
+23/31 Test #23: stream_load_data_deadlock ...................   Passed    0.02 sec
+      Start 24: alter_during_lock_all_dump
+24/31 Test #24: alter_during_lock_all_dump ..................   Passed    0.02 sec
+      Start 25: alter_during_lock_all_dump_skip_ddl_locks
+25/31 Test #25: alter_during_lock_all_dump_skip_ddl_locks ...   Passed    0.02 sec
+      Start 26: split_string_pk_rows
+26/31 Test #26: split_string_pk_rows ........................   Passed    0.02 sec
+      Start 27: myloader_insert_ignore
+27/31 Test #27: myloader_insert_ignore ......................   Passed    0.02 sec
+      Start 28: string_pk_chunk_validation
+28/31 Test #28: string_pk_chunk_validation ..................   Passed    0.01 sec
+      Start 29: stream_carryover
+29/31 Test #29: stream_carryover ............................   Passed    0.25 sec
+      Start 30: num_flag_quoting
+30/31 Test #30: num_flag_quoting ............................   Passed    0.02 sec
+      Start 31: glibguard_selftest
+31/31 Test #31: glibguard_selftest ..........................   Passed    3.03 sec
+
+100% tests passed, 0 tests failed out of 31
+
+Total Test time (real) =   4.28 sec

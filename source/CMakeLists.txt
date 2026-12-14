@@ -1,0 +1,399 @@
+cmake_minimum_required(VERSION 2.8.12...3.5)
+project(mydumper)
+file(READ "VERSION" ver_str)
+string(REGEX MATCH "ver=\"([^\"]+)\"" _ ${ver_str})
+set(ver ${CMAKE_MATCH_1})
+string(REGEX MATCH "rev=\"([^\"]+)\"" _ ${ver_str})
+set(rev ${CMAKE_MATCH_1})
+set(VERSION "${ver}-${rev}")
+set(ARCHIVE_NAME "${CMAKE_PROJECT_NAME}-${VERSION}")
+
+#Required packages
+set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake/modules)
+find_package(MySQL)
+find_package(ZLIB)
+find_package(GLIB2)
+find_package(PCRE2)
+# find_package(JeMalloc)
+
+#if (NOT JEMALLOC_FOUND)
+#    MESSAGE(WARNING "Could not find JeMalloc library")
+#endif ()
+
+if (NOT MYSQL_FOUND)
+    MESSAGE(FATAL_ERROR "Could not find MySQL or MariaDB client libraries")
+endif ()
+
+#option(BUILD_DOCS "Build the documentation" ON)
+
+#if (BUILD_DOCS)
+#  add_subdirectory(docs)
+#endif (BUILD_DOCS)
+
+if (PC_GLIB2_VERSION VERSION_GREATER "2.51")
+  option(WITH_GLIB_uuid_string_random "uuid_string_random not available" ON)
+endif (PC_GLIB2_VERSION VERSION_GREATER "2.51")
+
+#if (PC_GLIB2_VERSION VERSION_LESS "2.68")
+#	MESSAGE(FATAL_ERROR "GLIB version lower than 2.68")
+#endif (PC_GLIB2_VERSION VERSION_LESS "2.68")
+
+option(WITH_SSL "Build SSL support" ON)
+if (MARIADB_FOUND AND NOT MARIADB_SSL AND WITH_SSL)
+    message(WARNING "MariaDB was not build with SSL so cannot turn SSL on")
+    set(WITH_SSL OFF)
+endif()
+
+set(CMAKE_C_FLAGS "-std=gnu99 -Wall -Wno-deprecated-declarations -Wunused -Wwrite-strings -Wno-strict-aliasing -Wextra -Wshadow -g -Werror ${MYSQL_CFLAGS}")
+include_directories(${CMAKE_SOURCE_DIR}/src ${MYSQL_INCLUDE_DIR} ${GLIB2_INCLUDE_DIR} ${PCRE2_INCLUDE_DIR} ${ZLIB_INCLUDE_DIRS} )
+
+OPTION(WITH_ASAN "Build with ASAN" OFF)
+OPTION(WITH_TSAN "Build with TSAN" OFF)
+OPTION(WITH_TSAN "Build with CircleCI" OFF)
+
+IF(WITH_ASAN AND WITH_TSAN)
+    MESSAGE(FATAL_ERROR "Cannot use ASAN and TSAN at the same time")
+ENDIF()
+
+IF(WITH_ASAN)
+    add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
+#    add_link_options(-fsanitize=address -fno-omit-frame-pointer)
+    set (CMAKE_EXE_LINKER_FLAGS "-fsanitize=address -fno-omit-frame-pointer")
+    set (CMAKE_SHARED_LINKER_FLAGS "-fsanitize=address -fno-omit-frame-pointer")
+    set (CMAKE_STATIC_LINKER_FLAGS "-fsanitize=address -fno-omit-frame-pointer")
+ELSEIF(WITH_TSAN)
+    add_compile_options(-fsanitize=thread -fno-omit-frame-pointer)
+#    add_link_options(-fsanitize=thread -fno-omit-frame-pointer)
+    set (CMAKE_EXE_LINKER_FLAGS "-fsanitize=thread -fno-omit-frame-pointer")
+    set (CMAKE_SHARED_LINKER_FLAGS "-fsanitize=thread -fno-omit-frame-pointer")
+    set (CMAKE_STATIC_LINKER_FLAGS "-fsanitize=thread -fno-omit-frame-pointer")
+ELSE()
+#    add_compile_options(-O3)
+#    add_link_options(-O3)
+#    set (CMAKE_SHARED_LINKER_FLAGS "-O3")
+ENDIF()
+
+if (NOT CMAKE_INSTALL_PREFIX)
+  SET(CMAKE_INSTALL_PREFIX "/usr/local" CACHE STRING "Install path" FORCE)
+endif (NOT CMAKE_INSTALL_PREFIX)
+MARK_AS_ADVANCED(CMAKE)
+
+# Directory where mydumper.cnf are installed, and where
+# mydumper/myloader look for the default configuration file. A relative path
+# is interpreted relative to CMAKE_INSTALL_PREFIX.
+SET(MYDUMPER_SYSCONFDIR "/etc" CACHE STRING "Directory for mydumper.cnf")
+if (IS_ABSOLUTE "${MYDUMPER_SYSCONFDIR}")
+  SET(MYDUMPER_FULL_SYSCONFDIR "${MYDUMPER_SYSCONFDIR}")
+else ()
+  SET(MYDUMPER_FULL_SYSCONFDIR "${CMAKE_INSTALL_PREFIX}/${MYDUMPER_SYSCONFDIR}")
+endif ()
+SET(DEFAULTS_FILE "${MYDUMPER_FULL_SYSCONFDIR}/mydumper.cnf")
+MESSAGE(STATUS "Default configuration file: ${DEFAULTS_FILE}")
+
+CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/config.h.in ${CMAKE_CURRENT_SOURCE_DIR}/src/config.h )
+SET( SHARED_SRCS src/server_detect.c src/connection.c src/logging.c src/set_verbose.c src/common.c src/tables_skiplist.c src/tables_includelist.c src/regex.c src/common_options.c src/pmm_thread.c src/checksum.c src/signal_prompt.c src/perf_trace.c src/backup_manifest.c src/task_state.c src/cost_scheduler.c )
+SET( MYDUMPER_SRCS src/mydumper/mydumper.c ${SHARED_SRCS} src/mydumper/mydumper_pmm.c src/mydumper/mydumper_start_dump.c src/mydumper/mydumper_jobs.c src/mydumper/mydumper_common.c src/mydumper/mydumper_stream.c src/mydumper/mydumper_database.c src/mydumper/mydumper_table.c src/mydumper/mydumper_working_thread.c src/mydumper/mydumper_daemon_thread.c src/mydumper/mydumper_exec_command.c src/mydumper/mydumper_masquerade.c src/mydumper/mydumper_chunks.c src/mydumper/mydumper_write.c src/mydumper/mydumper_escape.c src/mydumper/mydumper_arguments.c src/mydumper/mydumper_integer_chunks.c src/mydumper/mydumper_string_chunks.c src/mydumper/mydumper_string_planner.c src/mydumper/mydumper_string_planner_utils.c src/mydumper/mydumper_partition_chunks.c src/mydumper/mydumper_file_handler.c src/mydumper/mydumper_create_jobs.c )
+SET( MYLOADER_SRCS src/myloader/myloader.c ${SHARED_SRCS} src/myloader/myloader_pmm.c src/myloader/myloader_stream.c src/myloader/myloader_stream.c src/myloader/myloader_process.c src/myloader/myloader_common.c src/myloader/myloader_directory.c src/myloader/myloader_restore.c src/myloader/myloader_restore_job.c src/myloader/myloader_control_job.c src/myloader/myloader_process_filename.c src/myloader/myloader_process_file_type.c src/myloader/myloader_arguments.c src/myloader/myloader_worker_index.c src/myloader/myloader_worker_schema.c src/myloader/myloader_worker_loader.c src/myloader/myloader_worker_post.c src/myloader/myloader_database.c src/myloader/myloader_worker_loader_main.c src/myloader/myloader_table.c src/myloader/myloader_view.c src/myloader/myloader_encryption_utils.c)
+
+add_executable(mydumper ${MYDUMPER_SRCS})
+add_executable(myloader ${MYLOADER_SRCS} src/myloader_dag.c)
+
+# Find OpenSSL - use modern imported targets if available (CMake 3.4+), otherwise fall back to variables
+find_package(OpenSSL REQUIRED)
+if (TARGET OpenSSL::SSL)
+  set(OPENSSL_LINK_LIBRARIES OpenSSL::SSL OpenSSL::Crypto)
+else ()
+  set(OPENSSL_LINK_LIBRARIES ${OPENSSL_SSL_LIBRARY} ${OPENSSL_CRYPTO_LIBRARY})
+  include_directories(${OPENSSL_INCLUDE_DIR})
+endif ()
+
+if (NOT JEMALLOC_FOUND)
+  target_link_libraries(mydumper ${MYSQL_LIBRARIES} ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES} ${GIO2_LIBRARIES} ${GOBJECT2_LIBRARIES} ${PCRE2_LIBRARY} ${ZLIB_LIBRARIES} stdc++ m ${OPENSSL_LINK_LIBRARIES})
+  target_link_libraries(myloader ${MYSQL_LIBRARIES} ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES} ${PCRE2_LIBRARY} ${ZLIB_LIBRARIES} stdc++ ${OPENSSL_LINK_LIBRARIES})
+else ()
+  target_link_libraries(mydumper ${JEMALLOC_LIBRARIES} ${MYSQL_LIBRARIES} ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES} ${GIO2_LIBRARIES} ${GOBJECT2_LIBRARIES} ${PCRE2_LIBRARY} ${ZLIB_LIBRARIES} stdc++ m ${OPENSSL_LINK_LIBRARIES})
+  target_link_libraries(myloader ${JEMALLOC_LIBRARIES} ${MYSQL_LIBRARIES} ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES} ${PCRE2_LIBRARY} ${ZLIB_LIBRARIES} stdc++ ${OPENSSL_LINK_LIBRARIES})
+
+endif ()
+
+INSTALL(TARGETS mydumper myloader
+  RUNTIME DESTINATION bin
+)
+
+INSTALL(FILES mydumper.cnf myloader.cnf
+  DESTINATION ${MYDUMPER_FULL_SYSCONFDIR}
+  COMPONENT config
+)
+
+add_custom_target(dist
+  COMMAND git archive --format=tar.gz --prefix=${ARCHIVE_NAME}/
+  -o ${CMAKE_BINARY_DIR}/${ARCHIVE_NAME}.tar.gz HEAD
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
+OPTION(RUN_CPPCHECK "Run cppcheck" OFF)
+
+enable_testing()
+
+add_executable(test_global_variables_rollback test/unit/test_global_variables_rollback.c src/common.c)
+target_compile_options(test_global_variables_rollback PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_global_variables_rollback APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_global_variables_rollback ${GLIB2_LIBRARIES} ${PCRE2_LIBRARY})
+add_test(NAME global_variables_rollback COMMAND test_global_variables_rollback)
+
+add_executable(test_alter_table_termination test/unit/test_alter_table_termination.c src/common.c)
+target_compile_options(test_alter_table_termination PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_alter_table_termination APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_alter_table_termination ${GLIB2_LIBRARIES} ${PCRE2_LIBRARY})
+add_test(NAME alter_table_termination COMMAND test_alter_table_termination)
+
+# Issue #2302: a failed config file section parse must not revert options set
+# by earlier parses.
+add_executable(test_config_section_parse test/unit/test_config_section_parse.c src/common.c src/common_options.c src/logging.c)
+target_compile_options(test_config_section_parse PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_config_section_parse APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_config_section_parse ${GLIB2_LIBRARIES} ${PCRE2_LIBRARY} ${MYSQL_LIBRARIES})
+add_test(NAME config_section_parse COMMAND test_config_section_parse)
+
+add_executable(test_checksum_routine test/unit/test_checksum_routine.c)
+target_link_libraries(test_checksum_routine ${GLIB2_LIBRARIES} ${ZLIB_LIBRARIES})
+add_test(NAME checksum_routine COMMAND test_checksum_routine)
+add_executable(test_view_database_mapping test/unit/test_view_database_mapping.c src/myloader/myloader_view.c)
+target_link_libraries(test_view_database_mapping ${GLIB2_LIBRARIES})
+add_test(NAME view_database_mapping COMMAND test_view_database_mapping)
+add_executable(test_checksum_view test/unit/test_checksum_view.c)
+target_link_libraries(test_checksum_view ${GLIB2_LIBRARIES} ${ZLIB_LIBRARIES})
+add_test(NAME checksum_view COMMAND test_checksum_view)
+
+add_executable(test_restore_connection_loss test/unit/test_restore_connection_loss.c)
+# Older CMake adds -rdynamic; hidden symbols let the linker discard untested code.
+target_compile_options(test_restore_connection_loss PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_restore_connection_loss APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_restore_connection_loss ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME restore_connection_loss COMMAND test_restore_connection_loss)
+
+add_executable(test_transaction_replay test/unit/test_transaction_replay.c)
+target_compile_options(test_transaction_replay PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_transaction_replay APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_transaction_replay ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME transaction_replay COMMAND test_transaction_replay)
+
+add_executable(test_index_tail_connections test/unit/test_index_tail_connections.c)
+target_compile_options(test_index_tail_connections PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_index_tail_connections APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_index_tail_connections ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME index_tail_connections COMMAND test_index_tail_connections)
+
+add_executable(test_idle_connections test/unit/test_idle_connections.c)
+target_compile_options(test_idle_connections PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_idle_connections APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_idle_connections ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME idle_connections COMMAND test_idle_connections)
+
+add_executable(test_trigger_checksum_flags test/unit/test_trigger_checksum_flags.c src/myloader/myloader_table.c)
+target_link_libraries(test_trigger_checksum_flags ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME trigger_checksum_flags COMMAND test_trigger_checksum_flags)
+add_test(NAME trigger_checksum_skip_index COMMAND test_trigger_checksum_flags skip-index)
+
+add_executable(test_cancel_dump test/unit/test_cancel_dump.c)
+target_compile_options(test_cancel_dump PRIVATE -ffunction-sections -fdata-sections -fvisibility=hidden)
+set_property(TARGET test_cancel_dump APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--gc-sections")
+target_link_libraries(test_cancel_dump ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME cancel_dump COMMAND test_cancel_dump)
+
+add_executable(test_checksum_missing test/unit/test_checksum_missing.c src/checksum.c)
+target_link_libraries(test_checksum_missing ${GLIB2_LIBRARIES} ${ZLIB_LIBRARIES})
+add_test(NAME checksum_missing COMMAND test_checksum_missing)
+
+add_executable(test_checksum_view_server test/unit/test_checksum_view_server.c)
+target_link_libraries(test_checksum_view_server ${GLIB2_LIBRARIES} ${MYSQL_LIBRARIES} ${ZLIB_LIBRARIES})
+
+# Unit test: --use-defer livelock
+# Requires only GLib (no MySQL). Link with -DUSE_DEFER_FIX to test the fixed
+# code path; without it the test proves the bug (exits non-zero).
+add_executable(test_use_defer_livelock test/unit/test_use_defer_livelock.c)
+target_include_directories(test_use_defer_livelock PRIVATE ${GLIB2_INCLUDE_DIR})
+target_link_libraries(test_use_defer_livelock ${GLIB2_LIBRARIES})
+# -DUSE_DEFER_FIX tells the test to exercise the fixed JOB_DEFER handler path.
+target_compile_definitions(test_use_defer_livelock PRIVATE USE_DEFER_FIX)
+add_test(NAME use_defer_livelock COMMAND test_use_defer_livelock)
+
+add_test(NAME myloader_aws_session
+  COMMAND ${CMAKE_SOURCE_DIR}/test/test_myloader_aws_session.sh $<TARGET_FILE:myloader>)
+
+# --debug and --verbose 4 must agree in mydumper and myloader (issue #2343). Needs no server.
+add_test(NAME verbose_debug
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_verbose_debug.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+
+add_executable(test_string_pk_planner_utils
+  test/unit/test_string_pk_planner_utils.c
+  src/mydumper/mydumper_string_planner_utils.c)
+target_include_directories(test_string_pk_planner_utils PRIVATE ${GLIB2_INCLUDE_DIR} src/mydumper)
+target_link_libraries(test_string_pk_planner_utils ${GLIB2_LIBRARIES})
+add_test(NAME string_pk_planner_utils COMMAND test_string_pk_planner_utils)
+
+# Unit test: ENCRYPTION='N' removal for MariaDB targets (issue #2367). Needs only GLib.
+add_executable(test_encryption_option
+  test/unit/test_encryption_option.c
+  src/myloader/myloader_encryption_utils.c)
+target_include_directories(test_encryption_option PRIVATE ${GLIB2_INCLUDE_DIR} src/myloader)
+target_link_libraries(test_encryption_option ${GLIB2_LIBRARIES})
+add_test(NAME encryption_option COMMAND test_encryption_option)
+
+# Issue #2302: a bad value in a config file given by a relative path must fail
+# cleanly, not abort with a double free.
+add_test(NAME config_file_double_free
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_config_file_double_free.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+# _binary is written only on binary values, and only when the data files do
+# not use SET NAMES binary. Needs a MySQL-compatible server; skipped without one.
+add_test(NAME binary_introducer
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_binary_introducer.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+
+# --format=CLICKHOUSE round trip, with the profile documented in mydumper.cnf.
+# Needs a MySQL-compatible server and a ClickHouse server; skipped without them.
+add_test(NAME clickhouse_format
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_clickhouse_format.sh $<TARGET_FILE:mydumper> ${CMAKE_SOURCE_DIR}/mydumper.cnf)
+
+# A --stream restore of a compressed LOAD_DATA dump must not deadlock, and must
+# fail when the stream lacks a .dat file. Needs a MySQL-compatible server;
+# skipped without one.
+add_test(NAME stream_load_data_deadlock
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_stream_load_data_deadlock.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+
+# An ALTER TABLE during a --sync-thread-lock-mode LOCK_ALL --trx-tables dump
+# must not hang the dump, the ALTER and the queries on the table (issue #2420).
+# With the DDL lock the ALTER waits for the dump; without it the dump fails.
+# Needs a MySQL-compatible server with performance_schema; skipped without one.
+add_test(NAME alter_during_lock_all_dump
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_alter_during_lock_all_dump.sh $<TARGET_FILE:mydumper>)
+add_test(NAME alter_during_lock_all_dump_skip_ddl_locks
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_alter_during_lock_all_dump.sh $<TARGET_FILE:mydumper>)
+set_tests_properties(alter_during_lock_all_dump_skip_ddl_locks PROPERTIES
+  ENVIRONMENT "ALTER_LOCK_ALL_TEST_EXTRA_ARGS=--skip-ddl-locks")
+# --split-string-pk must dump every row of the tables whose string primary key
+# it splits, whatever their collation (issue #2430). Needs a MySQL 8.0+
+# compatible server; skipped without one.
+add_test(NAME split_string_pk_rows
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_split_string_pk_rows.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+# myloader --insert-ignore restores a dump again into a table that already
+# holds some of its rows: the missing rows come back, the others are kept.
+# Needs a MySQL-compatible server; skipped without one.
+add_test(NAME myloader_insert_ignore
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_myloader_insert_ignore.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+
+add_test(NAME string_pk_chunk_validation
+  COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_string_pk_chunk_validation.sh $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader>)
+# Unit test: myloader --stream buffer carry-over (issue #1687)
+# Links the real process_stream() and drives it over hand-built streams, so it
+# reaches all four carry-over sites, including the two on the --mysqldump path
+# that cannot be reached end to end. Needs GLib, and the MySQL headers to
+# compile myloader_stream.c -- it calls nothing from the client library, so
+# there is no server and no libmysqlclient at run time.
+add_executable(test_stream_carryover test/unit/test_stream_carryover.c src/myloader/myloader_stream.c)
+target_link_libraries(test_stream_carryover ${GLIB2_LIBRARIES} ${GTHREAD2_LIBRARIES})
+add_test(NAME stream_carryover COMMAND test_stream_carryover)
+
+# Lock-discipline checker (test/glibguard): an LD_PRELOAD library that reports
+# misuse of GLib mutexes, which ThreadSanitizer and Helgrind cannot see because
+# GLib uses raw futexes. The self-test commits one deliberate error per run and
+# checks each is reported. Linux-only; skipped elsewhere.
+IF(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  add_library(glibguard SHARED test/glibguard/glibguard.c)
+  target_include_directories(glibguard PRIVATE ${GLIB2_INCLUDE_DIR})
+  target_link_libraries(glibguard ${GLIB2_LIBRARIES} ${CMAKE_DL_LIBS})
+  add_executable(test_glibguard test/glibguard/test_glibguard.c)
+  target_include_directories(test_glibguard PRIVATE ${GLIB2_INCLUDE_DIR})
+  target_link_libraries(test_glibguard ${GLIB2_LIBRARIES})
+  # Issue #2413: string columns reported with NUM_FLAG are written unquoted.
+  # fake_num_flag is an LD_PRELOAD library that sets NUM_FLAG on string
+  # columns, as MariaDB's mysqlclient-compat library does. It is not linked
+  # to the client library: it uses the one mydumper loads.
+  add_library(fake_num_flag SHARED test/fake_num_flag/fake_num_flag.c)
+  target_link_libraries(fake_num_flag ${CMAKE_DL_LIBS})
+  add_test(NAME num_flag_quoting
+      COMMAND bash ${CMAKE_SOURCE_DIR}/test/test_num_flag_quoting.sh
+              $<TARGET_FILE:mydumper> $<TARGET_FILE:myloader> $<TARGET_FILE:fake_num_flag>)
+  add_test(NAME glibguard_selftest
+      COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/test/glibguard/run_selftest.sh
+              $<TARGET_FILE:glibguard> $<TARGET_FILE:test_glibguard>)
+ENDIF()
+
+IF(RUN_CPPCHECK)
+  include(CppcheckTargets)
+  add_cppcheck(mydumper)
+  add_cppcheck(myloader)
+ENDIF(RUN_CPPCHECK)
+
+# --- clang-format targets ---------------------------------------------------
+# CI (.github/workflows/clang-pr.yml) checks src/ with clang-format 22 via
+# jidicula/clang-format-action. These targets reproduce that check locally
+# ("make clang-format-check") and can auto-fix ("make clang-format").
+# Override the binary with -DCLANG_FORMAT_EXECUTABLE=/path/to/clang-format-22
+# if your default clang-format isn't version 22.
+find_program(CLANG_FORMAT_EXECUTABLE
+  NAMES clang-format-22 clang-format
+  DOC "clang-format binary used by the clang-format-check/clang-format targets")
+
+IF(CLANG_FORMAT_EXECUTABLE)
+  file(GLOB_RECURSE CLANG_FORMAT_SOURCES
+    "${mydumper_SOURCE_DIR}/src/*.c"
+    "${mydumper_SOURCE_DIR}/src/*.h")
+  # src/config.h is generated by the CONFIGURE_FILE() call above, not
+  # version-controlled, and CI's clang-format check (which runs on a plain
+  # checkout, without configuring the build) never sees it either.
+  list(REMOVE_ITEM CLANG_FORMAT_SOURCES "${mydumper_SOURCE_DIR}/src/config.h")
+
+  execute_process(
+    COMMAND ${CLANG_FORMAT_EXECUTABLE} --version
+    OUTPUT_VARIABLE CLANG_FORMAT_VERSION_OUTPUT
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
+  IF(NOT CLANG_FORMAT_VERSION_OUTPUT MATCHES "version 22\\.")
+    MESSAGE(WARNING "clang-format-check/clang-format will use ${CLANG_FORMAT_EXECUTABLE} "
+      "(${CLANG_FORMAT_VERSION_OUTPUT}), but CI checks with clang-format 22 and other "
+      "versions can format differently. Pass -DCLANG_FORMAT_EXECUTABLE=/path/to/clang-format-22 "
+      "to match CI exactly.")
+  ENDIF()
+
+  add_custom_target(clang-format-check
+    COMMAND ${CLANG_FORMAT_EXECUTABLE} --dry-run --Werror -style=file ${CLANG_FORMAT_SOURCES}
+    WORKING_DIRECTORY ${mydumper_SOURCE_DIR}
+    COMMENT "Checking src/ formatting with ${CLANG_FORMAT_EXECUTABLE} (matches CI)"
+    VERBATIM)
+
+  add_custom_target(clang-format
+    COMMAND ${CLANG_FORMAT_EXECUTABLE} -i -style=file ${CLANG_FORMAT_SOURCES}
+    WORKING_DIRECTORY ${mydumper_SOURCE_DIR}
+    COMMENT "Reformatting src/ with ${CLANG_FORMAT_EXECUTABLE}"
+    VERBATIM)
+ELSE()
+  MESSAGE(STATUS "clang-format not found; clang-format-check/clang-format targets unavailable")
+ENDIF()
+
+set(CIRCLECI_CONFIG_FILE "config.yml")
+
+IF(WITH_CIRCLECI)
+  add_custom_target( circleci_config_file_build ALL
+    COMMAND ${mydumper_BINARY_DIR}/.circleci/circleci_config_builder.sh ${CIRCLECI_EXTRA_CONFIG} > ${mydumper_BINARY_DIR}/.circleci/${CIRCLECI_CONFIG_FILE}
+    COMMENT "Creating ${CIRCLECI_CONFIG_FILE}"
+  )
+ENDIF(WITH_CIRCLECI)
+
+MESSAGE(STATUS "------------------------------------------------")
+MESSAGE(STATUS "MYSQL_CONFIG = ${MYSQL_CONFIG}")
+MESSAGE(STATUS "CMAKE_INSTALL_PREFIX = ${CMAKE_INSTALL_PREFIX}")
+MESSAGE(STATUS "BUILD_DOCS = ${BUILD_DOCS}")
+MESSAGE(STATUS "WITH_SSL = ${WITH_SSL}")
+MESSAGE(STATUS "RUN_CPPCHECK = ${RUN_CPPCHECK}")
+MESSAGE(STATUS "CLANG_FORMAT_EXECUTABLE = ${CLANG_FORMAT_EXECUTABLE}")
+MESSAGE(STATUS "WITH_ASAN = ${WITH_ASAN}")
+MESSAGE(STATUS "WITH_TSAN = ${WITH_TSAN}")
+MESSAGE(STATUS "WITH_CIRCLECI = ${WITH_CIRCLECI}")
+MESSAGE(STATUS "Change a values with: cmake -D<Variable>=<Value>")
+MESSAGE(STATUS "------------------------------------------------")
+MESSAGE(STATUS)
+
+
+#get_cmake_property(_variableNames VARIABLES)
+#list (SORT _variableNames)
+#foreach (_variableName ${_variableNames})
+#    message(STATUS "${_variableName}=${${_variableName}}")
+#endforeach()

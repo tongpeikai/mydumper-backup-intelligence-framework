@@ -1,0 +1,320 @@
+** (mydumper:3970): DEBUG: 13:23:46.883: [MNT] Using no configuration file
+** Message: 13:23:46.883: MyDumper backup version: 1.1.0-1
+** Message: 13:23:46.883: Using 2 dumper threads
+
+** (mydumper:3970): WARNING **: 13:23:46.883: Using --trx-tables options, binlog coordinates will not be accurate if you are writing to non transactional tables.
+** Message: 13:23:46.898: Connection via default library settings using password:
+	Product: unknown
+	Host: 127.0.0.1
+	Port: 13306
+	User: audit_runner
+** Message: 13:23:46.899: Connected to unknown 8.0.46
+** Message: 13:23:46.899: Query SHOW GLOBAL STATUS LIKE 'Threads_running'
+** Message: 13:23:46.899: Started dump at: 2026-12-14 13:23:46
+** Message: 13:23:46.899: Acquiring Global lock
+** Message: 13:23:46.900: FLUSH NO_WRITE_TO_BINLOG TABLES: OK
+** Message: 13:23:46.900: FLUSH TABLES WITH READ LOCK: OK
+** Message: 13:23:46.900: @@tokudb_version not found - ERROR 1193: Unknown system variable 'tokudb_version'
+** (mydumper:3970): DEBUG: 13:23:46.900: [MNT] Initializing the configuration
+** (mydumper:3970): DEBUG: 13:23:46.900: [MNT] Begin Job Creation
+** (mydumper:3970): DEBUG: 13:23:46.900: [MNT] Create tablespace jobs
+** (mydumper:3970): DEBUG: 13:23:46.900: [MNT] Specific databases
+** (mydumper:3970): DEBUG: 13:23:46.900: [MNT] End Job Creation
+** (mydumper:3970): DEBUG: 13:23:46.900: [MNT] Getting binary log position
+** Message: 13:23:46.900: Creating workers
+** Message: 13:23:46.900: Starting to enqueue non-transactional tables
+** (mydumper:3970): DEBUG: 13:23:46.934: [0x5c85e2848fb0] Increasing throttle_time to: 10000
+** Message: 13:23:46.935: Thread 2: connected using MySQL connection ID 188
+** Message: 13:23:46.936: Thread 1: connected using MySQL connection ID 187
+** Message: 13:23:46.936: Thread 2: Creating Jobs
+** Message: 13:23:46.936: Written master status
+** Message: 13:23:46.936: Thread 2: dumping db information for `audit_src`
+** Message: 13:23:46.936: Thread 1: Creating Jobs
+** (mydumper:3970): DEBUG: 13:23:46.936: [MNT] Getting binary log position
+** Message: 13:23:46.936: Backup will be consistent
+** Message: 13:23:46.936: Transactions started, unlocking tables
+** Message: 13:23:46.936: UNLOCK TABLES: OK
+** Message: 13:23:46.936: Waiting database finish
+** Message: 13:23:46.937: Thread 2: Processing Schema jobs
+** Message: 13:23:46.937: Thread 2: dumping schema create for `audit_src`
+** (mydumper:3970): DEBUG: 13:23:46.938: [0x5c85e27d7fc0] Thread 0: Closing pipe(12): /tmp/throttle-final/audit_src-schema-create.sql of size: 1
+** Message: 13:23:46.939: Thread 2: dumping schema for `audit_src`.`t`
+** Message: 13:23:46.939: Shutdown schema jobs
+** Message: 13:23:46.939: Thread 1: Processing Schema jobs
+** Message: 13:23:46.939: Waiting threads to complete
+** Message: 13:23:46.939: Thread 1: Schema jobs are done, Starting exporting data for Non-Transactional tables
+** Message: 13:23:46.939: Enqueuing of non-transactional tables completed
+** Message: 13:23:46.939: Starting to enqueue transactional tables
+** Message: 13:23:46.939: Thread 1: Non-Transactional tables are done, Starting exporting data for Transactional tables
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] EXPLAIN: EXPLAIN SELECT /*!40001 SQL_NO_CACHE */ * FROM `audit_src`.`t`
+** Message: 13:23:46.940: audit_src.t has ~340958 rows
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e27d7fc0] Thread 0: Closing pipe(12): /tmp/throttle-final/audit_src.t-schema.sql of size: 1
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Integer PK found on `audit_src`.`t`
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Min: 1 | Max 300100
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] data_distribution of `audit_src`.`t` 1.136152 300099 340958 18.195079 547.812924 18.195079 100033.000000
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] starting_chunk_step_size: `audit_src`.`t` 10000
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e28c4b30] Evaluating if chunk is available on `audit_src`.`t`
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (`id` IS NULL OR(0 <= `id` AND `id` <= 9999))
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (`id` IS NULL OR(0 <= `id` AND `id` <= 9999))
+** (mydumper:3970): DEBUG: 13:23:46.940: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 1 | 0 | 10000
+** Message: 13:23:46.941: Thread 2: Schema jobs are done, Starting exporting data for Non-Transactional tables
+** Message: 13:23:46.941: Thread 2: Non-Transactional tables are done, Starting exporting data for Transactional tables
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e28c4b30] Evaluating if chunk is available on `audit_src`.`t`
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e28c4b30] Multicolumn table splited min: 160000 max: 300100 
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (160000 <= `id` AND `id` <= 169999)
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (160000 <= `id` AND `id` <= 169999)
+** (mydumper:3970): DEBUG: 13:23:46.941: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 17 | 160000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.951: [0x5c85e2845b50] Thread 1: Filename assigned(12): /tmp/throttle-final/audit_src.t.00001.sql
+** Message: 13:23:46.951: Thread 1: dumping data from `audit_src`.`t` WHERE (`id` IS NULL OR(0 <= `id` AND `id` <= 9999)) into /tmp/throttle-final/audit_src.t.00001.sql | Completed: 0% (0/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.952: [0x5c85e27d7fc0] Thread 2: Filename assigned(14): /tmp/throttle-final/audit_src.t.00017.sql
+** Message: 13:23:46.952: Thread 2: dumping data from `audit_src`.`t` WHERE (160000 <= `id` AND `id` <= 169999) into /tmp/throttle-final/audit_src.t.00017.sql | Completed: 0% (0/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (10000 <= `id` AND `id` <= 19999)
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (10000 <= `id` AND `id` <= 19999)
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 2 | 10000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e2845b50] Thread 1: Closing pipe(12): /tmp/throttle-final/audit_src.t.00001.sql of size: 238142
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (170000 <= `id` AND `id` <= 179999)
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (170000 <= `id` AND `id` <= 179999)
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 18 | 170000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.954: [0x5c85e27d7fc0] Thread 2: Closing pipe(14): /tmp/throttle-final/audit_src.t.00017.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:46.965: [0x5c85e2845b50] Thread 1: Filename assigned(12): /tmp/throttle-final/audit_src.t.00002.sql
+** Message: 13:23:46.965: Thread 1: dumping data from `audit_src`.`t` WHERE (10000 <= `id` AND `id` <= 19999) into /tmp/throttle-final/audit_src.t.00002.sql | Completed: 5% (19999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.966: [0x5c85e27d7fc0] Thread 2: Filename assigned(14): /tmp/throttle-final/audit_src.t.00018.sql
+** Message: 13:23:46.966: Thread 2: dumping data from `audit_src`.`t` WHERE (170000 <= `id` AND `id` <= 179999) into /tmp/throttle-final/audit_src.t.00018.sql | Completed: 5% (19999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (20000 <= `id` AND `id` <= 29999)
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (20000 <= `id` AND `id` <= 29999)
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 3 | 20000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e2845b50] Thread 1: Closing pipe(12): /tmp/throttle-final/audit_src.t.00002.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (180000 <= `id` AND `id` <= 189999)
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (180000 <= `id` AND `id` <= 189999)
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 19 | 180000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.968: [0x5c85e27d7fc0] Thread 2: Closing pipe(14): /tmp/throttle-final/audit_src.t.00018.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:46.979: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00019.sql
+** (mydumper:3970): DEBUG: 13:23:46.980: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00003.sql
+** Message: 13:23:46.980: Thread 2: dumping data from `audit_src`.`t` WHERE (180000 <= `id` AND `id` <= 189999) into /tmp/throttle-final/audit_src.t.00019.sql | Completed: 11% (39999/340958) | Remaining tables: 1 / 1
+** Message: 13:23:46.980: Thread 1: dumping data from `audit_src`.`t` WHERE (20000 <= `id` AND `id` <= 29999) into /tmp/throttle-final/audit_src.t.00003.sql | Completed: 11% (39999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (190000 <= `id` AND `id` <= 199999)
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (190000 <= `id` AND `id` <= 199999)
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 20 | 190000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00019.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (30000 <= `id` AND `id` <= 39999)
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (30000 <= `id` AND `id` <= 39999)
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 4 | 30000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.982: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00003.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:46.994: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00020.sql
+** Message: 13:23:46.994: Thread 2: dumping data from `audit_src`.`t` WHERE (190000 <= `id` AND `id` <= 199999) into /tmp/throttle-final/audit_src.t.00020.sql | Completed: 17% (59999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.994: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00004.sql
+** Message: 13:23:46.994: Thread 1: dumping data from `audit_src`.`t` WHERE (30000 <= `id` AND `id` <= 39999) into /tmp/throttle-final/audit_src.t.00004.sql | Completed: 17% (59999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (40000 <= `id` AND `id` <= 49999)
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (40000 <= `id` AND `id` <= 49999)
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 5 | 40000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (200000 <= `id` AND `id` <= 209999)
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (200000 <= `id` AND `id` <= 209999)
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 21 | 200000 | 10000
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00004.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:46.996: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00020.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.008: [0x5c85e2845b50] Thread 1: Filename assigned(12): /tmp/throttle-final/audit_src.t.00005.sql
+** Message: 13:23:47.009: Thread 1: dumping data from `audit_src`.`t` WHERE (40000 <= `id` AND `id` <= 49999) into /tmp/throttle-final/audit_src.t.00005.sql | Completed: 23% (79999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.009: [0x5c85e27d7fc0] Thread 2: Filename assigned(14): /tmp/throttle-final/audit_src.t.00021.sql
+** Message: 13:23:47.009: Thread 2: dumping data from `audit_src`.`t` WHERE (200000 <= `id` AND `id` <= 209999) into /tmp/throttle-final/audit_src.t.00021.sql | Completed: 23% (79999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (210000 <= `id` AND `id` <= 219999)
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (210000 <= `id` AND `id` <= 219999)
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 22 | 210000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e27d7fc0] Thread 2: Closing pipe(14): /tmp/throttle-final/audit_src.t.00021.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (50000 <= `id` AND `id` <= 59999)
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (50000 <= `id` AND `id` <= 59999)
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 6 | 50000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.011: [0x5c85e2845b50] Thread 1: Closing pipe(12): /tmp/throttle-final/audit_src.t.00005.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:47.023: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00022.sql
+** Message: 13:23:47.023: Thread 2: dumping data from `audit_src`.`t` WHERE (210000 <= `id` AND `id` <= 219999) into /tmp/throttle-final/audit_src.t.00022.sql | Completed: 29% (99999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.024: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00006.sql
+** Message: 13:23:47.024: Thread 1: dumping data from `audit_src`.`t` WHERE (50000 <= `id` AND `id` <= 59999) into /tmp/throttle-final/audit_src.t.00006.sql | Completed: 29% (99999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (60000 <= `id` AND `id` <= 69999)
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (60000 <= `id` AND `id` <= 69999)
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 7 | 60000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00006.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (220000 <= `id` AND `id` <= 229999)
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (220000 <= `id` AND `id` <= 229999)
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 23 | 220000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.026: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00022.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.038: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00023.sql
+** (mydumper:3970): DEBUG: 13:23:47.038: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00007.sql
+** Message: 13:23:47.038: Thread 2: dumping data from `audit_src`.`t` WHERE (220000 <= `id` AND `id` <= 229999) into /tmp/throttle-final/audit_src.t.00023.sql | Completed: 35% (119999/340958) | Remaining tables: 1 / 1
+** Message: 13:23:47.038: Thread 1: dumping data from `audit_src`.`t` WHERE (60000 <= `id` AND `id` <= 69999) into /tmp/throttle-final/audit_src.t.00007.sql | Completed: 35% (119999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (70000 <= `id` AND `id` <= 79999)
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (70000 <= `id` AND `id` <= 79999)
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 8 | 70000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00007.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (230000 <= `id` AND `id` <= 239999)
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (230000 <= `id` AND `id` <= 239999)
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 24 | 230000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.040: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00023.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.052: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00024.sql
+** (mydumper:3970): DEBUG: 13:23:47.052: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00008.sql
+** Message: 13:23:47.052: Thread 2: dumping data from `audit_src`.`t` WHERE (230000 <= `id` AND `id` <= 239999) into /tmp/throttle-final/audit_src.t.00024.sql | Completed: 41% (139999/340958) | Remaining tables: 1 / 1
+** Message: 13:23:47.052: Thread 1: dumping data from `audit_src`.`t` WHERE (70000 <= `id` AND `id` <= 79999) into /tmp/throttle-final/audit_src.t.00008.sql | Completed: 41% (139999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (80000 <= `id` AND `id` <= 89999)
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (80000 <= `id` AND `id` <= 89999)
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 9 | 80000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00008.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (240000 <= `id` AND `id` <= 249999)
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (240000 <= `id` AND `id` <= 249999)
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 25 | 240000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.054: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00024.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.066: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00025.sql
+** (mydumper:3970): DEBUG: 13:23:47.066: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00009.sql
+** Message: 13:23:47.066: Thread 2: dumping data from `audit_src`.`t` WHERE (240000 <= `id` AND `id` <= 249999) into /tmp/throttle-final/audit_src.t.00025.sql | Completed: 46% (159999/340958) | Remaining tables: 1 / 1
+** Message: 13:23:47.066: Thread 1: dumping data from `audit_src`.`t` WHERE (80000 <= `id` AND `id` <= 89999) into /tmp/throttle-final/audit_src.t.00009.sql | Completed: 46% (159999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (90000 <= `id` AND `id` <= 99999)
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (90000 <= `id` AND `id` <= 99999)
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 10 | 90000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00009.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (250000 <= `id` AND `id` <= 259999)
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (250000 <= `id` AND `id` <= 259999)
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 26 | 250000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.068: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00025.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.080: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00026.sql
+** Message: 13:23:47.080: Thread 2: dumping data from `audit_src`.`t` WHERE (250000 <= `id` AND `id` <= 259999) into /tmp/throttle-final/audit_src.t.00026.sql | Completed: 52% (179999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.080: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00010.sql
+** Message: 13:23:47.080: Thread 1: dumping data from `audit_src`.`t` WHERE (90000 <= `id` AND `id` <= 99999) into /tmp/throttle-final/audit_src.t.00010.sql | Completed: 52% (179999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (260000 <= `id` AND `id` <= 269999)
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (260000 <= `id` AND `id` <= 269999)
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 27 | 260000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00026.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (100000 <= `id` AND `id` <= 109999)
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (100000 <= `id` AND `id` <= 109999)
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 11 | 100000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.082: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00010.sql of size: 249272
+** (mydumper:3970): DEBUG: 13:23:47.094: [0x5c85e2845b50] Thread 1: Filename assigned(12): /tmp/throttle-final/audit_src.t.00011.sql
+** (mydumper:3970): DEBUG: 13:23:47.094: [0x5c85e27d7fc0] Thread 2: Filename assigned(14): /tmp/throttle-final/audit_src.t.00027.sql
+** Message: 13:23:47.094: Thread 2: dumping data from `audit_src`.`t` WHERE (260000 <= `id` AND `id` <= 269999) into /tmp/throttle-final/audit_src.t.00027.sql | Completed: 58% (199999/340958) | Remaining tables: 1 / 1
+** Message: 13:23:47.094: Thread 1: dumping data from `audit_src`.`t` WHERE (100000 <= `id` AND `id` <= 109999) into /tmp/throttle-final/audit_src.t.00011.sql | Completed: 58% (199999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (270000 <= `id` AND `id` <= 279999)
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (270000 <= `id` AND `id` <= 279999)
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 28 | 270000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e27d7fc0] Thread 2: Closing pipe(14): /tmp/throttle-final/audit_src.t.00027.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (110000 <= `id` AND `id` <= 119999)
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (110000 <= `id` AND `id` <= 119999)
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 12 | 110000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.096: [0x5c85e2845b50] Thread 1: Closing pipe(12): /tmp/throttle-final/audit_src.t.00011.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.108: [0x5c85e2845b50] Thread 1: Filename assigned(12): /tmp/throttle-final/audit_src.t.00012.sql
+** Message: 13:23:47.108: Thread 1: dumping data from `audit_src`.`t` WHERE (110000 <= `id` AND `id` <= 119999) into /tmp/throttle-final/audit_src.t.00012.sql | Completed: 64% (219999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.108: [0x5c85e27d7fc0] Thread 2: Filename assigned(14): /tmp/throttle-final/audit_src.t.00028.sql
+** Message: 13:23:47.108: Thread 2: dumping data from `audit_src`.`t` WHERE (270000 <= `id` AND `id` <= 279999) into /tmp/throttle-final/audit_src.t.00028.sql | Completed: 64% (219999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (280000 <= `id` AND `id` <= 289999)
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (280000 <= `id` AND `id` <= 289999)
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 29 | 280000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e27d7fc0] Thread 2: Closing pipe(14): /tmp/throttle-final/audit_src.t.00028.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (120000 <= `id` AND `id` <= 129999)
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (120000 <= `id` AND `id` <= 129999)
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 13 | 120000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.110: [0x5c85e2845b50] Thread 1: Closing pipe(12): /tmp/throttle-final/audit_src.t.00012.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.122: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00029.sql
+** Message: 13:23:47.122: Thread 2: dumping data from `audit_src`.`t` WHERE (280000 <= `id` AND `id` <= 289999) into /tmp/throttle-final/audit_src.t.00029.sql | Completed: 70% (239999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.122: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00013.sql
+** Message: 13:23:47.122: Thread 1: dumping data from `audit_src`.`t` WHERE (120000 <= `id` AND `id` <= 129999) into /tmp/throttle-final/audit_src.t.00013.sql | Completed: 70% (239999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (290000 <= `id` AND `id` <= 299999)
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (290000 <= `id` AND `id` <= 299999)
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 30 | 290000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00029.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (130000 <= `id` AND `id` <= 139999)
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (130000 <= `id` AND `id` <= 139999)
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 14 | 130000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.124: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00013.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.136: [0x5c85e2845b50] Thread 1: Filename assigned(12): /tmp/throttle-final/audit_src.t.00014.sql
+** Message: 13:23:47.136: Thread 1: dumping data from `audit_src`.`t` WHERE (130000 <= `id` AND `id` <= 139999) into /tmp/throttle-final/audit_src.t.00014.sql | Completed: 76% (259999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.136: [0x5c85e27d7fc0] Thread 2: Filename assigned(14): /tmp/throttle-final/audit_src.t.00030.sql
+** Message: 13:23:47.136: Thread 2: dumping data from `audit_src`.`t` WHERE (290000 <= `id` AND `id` <= 299999) into /tmp/throttle-final/audit_src.t.00030.sql | Completed: 76% (259999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (140000 <= `id` AND `id` <= 149999)
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (140000 <= `id` AND `id` <= 149999)
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 15 | 140000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e2845b50] Thread 1: Closing pipe(12): /tmp/throttle-final/audit_src.t.00014.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e27d7fc0] Thread 2: I-Chunk 1: step 10000 rows 0
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e27d7fc0] Thread 2: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE: (300000 <= `id` AND `id` <= 300100)
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: WHERE in TJ: (300000 <= `id` AND `id` <= 300100)
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e27d7fc0] Thread 2: I-Chunk 4: part updated to 31 | 300000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.138: [0x5c85e27d7fc0] Thread 2: Closing pipe(14): /tmp/throttle-final/audit_src.t.00030.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.150: [0x5c85e27d7fc0] Thread 2: Filename assigned(12): /tmp/throttle-final/audit_src.t.00031.sql
+** Message: 13:23:47.150: Thread 2: dumping data from `audit_src`.`t` WHERE (300000 <= `id` AND `id` <= 300100) into /tmp/throttle-final/audit_src.t.00031.sql | Completed: 82% (279999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.150: [0x5c85e2845b50] Thread 1: Filename assigned(14): /tmp/throttle-final/audit_src.t.00015.sql
+** Message: 13:23:47.150: Thread 1: dumping data from `audit_src`.`t` WHERE (140000 <= `id` AND `id` <= 149999) into /tmp/throttle-final/audit_src.t.00015.sql | Completed: 82% (279999/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.150: [0x5c85e27d7fc0] Thread 2: Closing pipe(12): /tmp/throttle-final/audit_src.t.00031.sql of size: 2887
+** (mydumper:3970): DEBUG: 13:23:47.151: [0x5c85e28c4b30] Evaluating if chunk is available on `audit_src`.`t`
+** (mydumper:3970): DEBUG: 13:23:47.151: [0x5c85e28c4b30] Last chunk on step in `audit_src`.`t` assigned with where: (140000 <= `id` AND `id` <= 149999)
+** (mydumper:3970): DEBUG: 13:23:47.151: [0x5c85e28c4b30] get_next_dbt_and_chunk_step_item :: get null for t
+** (mydumper:3970): DEBUG: 13:23:47.151: [0x5c85e28c4b30] table_job_enqueue: Are jobs defining or Max threads reached, try again later?
+** Message: 13:23:47.151: Enqueuing of transactional tables completed
+** Message: 13:23:47.151: Thread 2: Processing remaining objects jobs
+** Message: 13:23:47.151: Thread 2: Shutting down
+** (mydumper:3970): DEBUG: 13:23:47.152: [0x5c85e2845b50] Thread 1: I-Chunk 1: step 10000 rows 340958
+** (mydumper:3970): DEBUG: 13:23:47.152: [0x5c85e2845b50] Thread 1: I-Chunk 2-3: step 10000 
+** (mydumper:3970): DEBUG: 13:23:47.152: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE: (150000 <= `id` AND `id` <= 159999)
+** (mydumper:3970): DEBUG: 13:23:47.152: [0x5c85e2845b50] Thread 1: I-Chunk 4: WHERE in TJ: (150000 <= `id` AND `id` <= 159999)
+** (mydumper:3970): DEBUG: 13:23:47.152: [0x5c85e2845b50] Thread 1: I-Chunk 4: part updated to 16 | 150000 | 10000
+** (mydumper:3970): DEBUG: 13:23:47.152: [0x5c85e2845b50] Thread 1: Closing pipe(14): /tmp/throttle-final/audit_src.t.00015.sql of size: 259272
+** (mydumper:3970): DEBUG: 13:23:47.164: [0x5c85e2845b50] Thread 1: Filename assigned(11): /tmp/throttle-final/audit_src.t.00016.sql
+** Message: 13:23:47.164: Thread 1: dumping data from `audit_src`.`t` WHERE (150000 <= `id` AND `id` <= 159999) into /tmp/throttle-final/audit_src.t.00016.sql | Completed: 85% (290100/340958) | Remaining tables: 1 / 1
+** (mydumper:3970): DEBUG: 13:23:47.166: [0x5c85e2845b50] Thread 1: Closing pipe(11): /tmp/throttle-final/audit_src.t.00016.sql of size: 259272
+** Message: 13:23:47.167: Thread 1: Processing remaining objects jobs
+** Message: 13:23:47.167: Thread 1: Shutting down
+** Message: 13:23:47.168: Queue count: 0 0 0 0 0
+** Message: 13:23:47.168: Main connection closed
+** Message: 13:23:47.168: Finished dump at: 2026-12-14 13:23:47
