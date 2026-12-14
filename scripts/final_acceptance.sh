@@ -30,6 +30,7 @@ db_checksum() {
   MYSQL_PWD="$MYSQL_PWD" mysqldump --protocol=tcp -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" --no-create-info --skip-triggers --compact --order-by-primary "$db" | sha256sum | awk '{print $1}'
 }
 for t in 2 4 8; do
+  mysql_query -e "DROP DATABASE IF EXISTS audit_final$t"
   start=$(date +%s.%N)
   "$build/mydumper" -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" -B "$SOURCE_DB" -o "$work/dump_t$t" -t "$t" -r 10000 -c gzip
   dump_end=$(date +%s.%N)
@@ -49,5 +50,5 @@ for t in 2 4 8; do
   sha2=$(sha256sum "$build/myloader" | awk '{print $1}')
   printf '%s,%s,%s,%s,%s,%s,%s\n' "$t" "$dump_s" "$load_s" "$target_rows" "$target_checksum" "$sha1" "$sha2" >> "$result_dir/summary.csv"
 done
-printf '{"version":"1.2.0","result_csv":"%s/summary.csv","threads":[2,4,8]}\n' "$result_dir" > "$result_dir/summary.json"
+printf '{"version":"1.3.0","result_csv":"%s/summary.csv","threads":[2,4,8]}\n' "$result_dir" > "$result_dir/summary.json"
 echo "results in $result_dir"

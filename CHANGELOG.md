@@ -23,3 +23,9 @@
 - Hardened manifest commits with unique temporary files and strict bidirectional file-set verification.
 - Added feature labels for trace, throttling, scheduling, restore DAG, manifest and task-state coverage.
 - Reworked final acceptance to use an explicit build directory, private temporary workspace, timing, SHA-256 binaries and CSV/JSON output.
+## v1.3.0
+
+- Added global restore dependency nodes with cycle rejection, indegree release, critical-path priority, and failure propagation.
+- Fixed Manifest preflight ordering so restore-local state is created only after the immutable backup set passes verification.
+- Added isolated 300100-row final acceptance evidence for 2, 4, and 8 worker runs.
+

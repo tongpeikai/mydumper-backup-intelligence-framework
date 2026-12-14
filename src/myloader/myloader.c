@@ -631,8 +631,28 @@ int main(int argc, char *argv[])
 
   initialize_restore_job();
   initialize_directories();
-  task_state_open(directory);
-  if (g_file_test(g_build_filename(directory, "MANIFEST.sha256", NULL), G_FILE_TEST_EXISTS)) { gchar *manifest_error = NULL; if (!backup_manifest_verify(directory, &manifest_error)) m_critical("Backup preflight failed: %s", manifest_error ? manifest_error : "manifest verification failed"); g_free(manifest_error); }
+  /* Verify the immutable backup set before creating restore-local state. */
+  gchar *manifest_path = g_build_filename(directory, "MANIFEST.sha256", NULL);
+  if (g_file_test(manifest_path, G_FILE_TEST_EXISTS))
+  {
+    gchar *manifest_error = NULL;
+    gboolean manifest_ok = backup_manifest_verify(directory, &manifest_error);
+    g_free(manifest_path);
+    if (!manifest_ok)
+    {
+      m_critical("Backup preflight failed: %s",
+                 manifest_error ? manifest_error : "manifest verification failed");
+      g_free(manifest_error);
+      return EXIT_FAILURE;
+    }
+    g_free(manifest_error);
+  }
+  else
+  {
+    g_free(manifest_path);
+  }
+  if (!task_state_open(directory))
+    m_critical("Unable to persist restore task state");
 
   conf.context = context;
 

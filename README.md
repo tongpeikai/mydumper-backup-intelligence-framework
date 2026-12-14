@@ -295,3 +295,11 @@ The project does not claim exactly-once recovery or source authenticity from a S
 ## v1.2.0 depth improvements
 
 The v1.2.0 release fixes the trace-index zero-value boundary, makes restore journal transitions participate in the worker decision path, and strengthens manifest commit verification against extra or stale regular files. The acceptance script now runs the selected build, records timings and binary hashes, and uses a constrained temporary directory. CTest labels identify the six contribution areas while preserving the upstream suite.
+## v1.3.0 Final Evidence
+
+The final local validation uses a global restore dependency graph in src/myloader_dag.c. Table nodes expose dependency edges, indegrees, cycle checks, completion release, critical-path cost, and downstream failure blocking. The ready-table queue consults this graph before dispatch, and loader completion or failure updates it.
+
+The chunk scheduler retains a process-wide heap context across scheduling rounds, preserving learned cost models and sequence-based fairness while existing chunk mutexes preserve snapshot semantics.
+
+The isolated MySQL 8.0.46 acceptance run loaded 300100 rows and verified actual row counts and logical data SHA-256 hashes for 2, 4, and 8 worker runs. Results are stored in results/v13/summary.csv.
+
