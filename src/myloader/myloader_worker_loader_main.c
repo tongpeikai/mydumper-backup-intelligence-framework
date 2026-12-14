@@ -79,9 +79,10 @@ static void ensure_restore_job_list_sorted(struct db_table *dbt)
 // Must be called with dbt->mutex held
 static void enqueue_table_if_ready_locked(struct configuration *conf, struct db_table *dbt)
 {
+  myloader_dag_global_register(dbt);
   if (dbt->dag_dependencies == 0 && dbt->schema_state != ALL_DONE)
     myloader_dag_init(dbt);
-  if (myloader_dag_ready(dbt) &&
+  if (myloader_dag_ready(dbt) && myloader_dag_global_ready(dbt) &&
       dbt->count > 0 &&  // Perf: Use cached count instead of O(n) g_list_length()
       dbt->current_threads < dbt->max_threads &&
       !dbt->in_ready_queue &&
@@ -116,7 +117,7 @@ gboolean give_me_next_data_job_conf(struct configuration *conf, struct restore_j
     dbt->in_ready_queue = FALSE;  // Mark as removed from queue
 
     // Re-validate readiness (state may have changed since enqueue)
-    if (myloader_dag_ready(dbt) &&
+    if (myloader_dag_ready(dbt) && myloader_dag_global_ready(dbt) &&
         dbt->count > 0 &&  // Perf: Use cached count instead of O(n) g_list_length()
         dbt->current_threads < dbt->max_threads &&
         !dbt->object_to_import.no_data &&

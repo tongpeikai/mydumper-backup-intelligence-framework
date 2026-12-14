@@ -125,6 +125,7 @@ gboolean process_loader(struct thread_data *td)
       int restore_result = process_restore_job(td, dj->restore_job);
       if (restore_result == 0)
       {
+        myloader_dag_global_complete(dbt);
         if (!task_state_transition(dj->restore_job->filename, TASK_SUCCEEDED, TASK_RETRYABLE))
         {
           table_lock(dbt);
@@ -139,6 +140,7 @@ gboolean process_loader(struct thread_data *td)
       }
       else
       {
+        myloader_dag_global_fail(dbt);
         /* A non-zero restore result does not prove that no COMMIT reached
          * the server.  Persist the conservative outcome and block replay. */
         if (!task_state_transition(dj->restore_job->filename,
